@@ -533,3 +533,11 @@ a.am-eyebrow:hover { text-decoration: underline; text-underline-offset: 4px; }
   .am-trade__copy { padding: 48px var(--am-gutter); }
   .am-dash-list { gap: 12px; }
 }
+
+/* ---------- Dawn pages (shop, product, cart, search) ---------- */
+.am .button, .am .shopify-payment-button__button--unbranded { font-family: var(--am-font-sans); font-weight: 500; letter-spacing: .02em; }
+.am .product__title h1, .am .product__title h2, .am .collection-hero__title, .am .main-page-title, .am .title--primary { font-family: var(--am-font-serif); font-weight: 400; letter-spacing: -0.005em; }
+.am .card__heading { font-family: var(--am-font-sans); font-size: 17px; font-weight: 400; }
+.am .price { font-family: var(--am-font-sans); color: var(--am-muted); letter-spacing: 0; }
+.am .badge { border-radius: 999px; background: var(--am-surface); color: var(--am-ink); text-transform: uppercase; letter-spacing: .14em; font-size: 11px; border: 0; }
+.am .field__input, .am .select__select, .am .customer .field input { border-radius: 8px; }

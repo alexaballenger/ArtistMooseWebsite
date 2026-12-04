@@ -6,9 +6,9 @@
       "type": "am-header",
       "blocks": {
         "tab_shop": { "type": "tab", "settings": { "label": "Shop", "link": "shopify://collections/all", "icon": "bag", "highlight": true } },
-        "tab_collections": { "type": "tab", "settings": { "label": "Collections", "link": "", "icon": "grid", "highlight": false } },
+        "tab_collections": { "type": "tab", "settings": { "label": "Collections", "link": "shopify://collections", "icon": "grid", "highlight": false } },
         "tab_airplein": { "type": "tab", "settings": { "label": "airplein", "link": "https://airplein.com", "icon": "phone", "highlight": false } },
-        "tab_connect": { "type": "tab", "settings": { "label": "Connect", "link": "", "icon": "mail", "highlight": false } }
+        "tab_connect": { "type": "tab", "settings": { "label": "Connect", "link": "shopify://pages/connect", "icon": "mail", "highlight": false } }
       },
       "block_order": ["tab_shop", "tab_collections", "tab_airplein", "tab_connect"],
       "settings": {

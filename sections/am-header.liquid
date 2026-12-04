@@ -125,21 +125,30 @@
 {%- if section.blocks.size > 0 and section.settings.show_bottom_bar -%}
   <nav class="am-tabbar" aria-label="Quick links">
     {%- liquid
-      assign any_current = false
+      comment
+        The tab whose link best matches the current page gets the dark pill.
+      endcomment
+      assign best_id = ''
+      assign best_len = 0
       for block in section.blocks
-        if block.settings.link != blank and request.path contains block.settings.link and block.settings.link != '/'
-          assign any_current = true
+        assign l = block.settings.link
+        if l != blank and l != '/' and request.path contains l
+          assign len = l | size
+          if len > best_len
+            assign best_len = len
+            assign best_id = block.id
+          endif
         endif
       endfor
     -%}
     {%- for block in section.blocks -%}
       {%- liquid
         assign is_current = false
-        if block.settings.link != blank and request.path contains block.settings.link and block.settings.link != '/'
+        if block.id == best_id
           assign is_current = true
         endif
         assign highlight = is_current
-        if any_current == false and block.settings.highlight
+        if best_id == '' and block.settings.highlight
           assign highlight = true
         endif
       -%}
