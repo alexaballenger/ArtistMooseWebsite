@@ -1,10 +1,55 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "name": "t:sections.footer.name",
   "type": "footer",
   "sections": {
-    "work_with_me": { "type": "am-work-with-me", "settings": {} },
-    "newsletter": { "type": "am-newsletter", "settings": {} },
-    "footer": { "type": "am-footer", "settings": { "email": "hello@artistmoose.com", "show_policies": true } }
+    "work_with_me": {
+      "type": "am-work-with-me",
+      "settings": {
+        "eyebrow": "Commissions · Galleries · Brand partnerships",
+        "heading": "Work with me",
+        "text": "<p>Whether you are a gallery looking for fresh talent, a brand seeking a creative partnership, or a collector interested in commissioning a piece, I’d love to hear from you!</p>",
+        "email": "hello@artistmoose.com",
+        "instagram_handle": "@artistmoose",
+        "message_placeholder": "Tell me about your project or inquiry",
+        "button_label": "Send Inquiry",
+        "success_message": "Thank you! I’ll get back to you soon.",
+        "panel_color": "blush"
+      }
+    },
+    "newsletter": {
+      "type": "am-newsletter",
+      "settings": {
+        "eyebrow": "The newsletter",
+        "heading": "Be in the know",
+        "text": "<p>Subscribe to my newsletter and get exclusive details on new artwork, plein air painting in Colorado, and other upcoming adventures!</p>",
+        "button_label": "Subscribe",
+        "success_message": "You’re on the list. Thank you!",
+        "panel_color": "sage"
+      }
+    },
+    "footer": {
+      "type": "am-footer",
+      "settings": {
+        "logo": "shopify://shop_images/logo.svg",
+        "linkedin_link": "",
+        "email": "hello@artistmoose.com",
+        "copyright": "Alexa Musso · Artist Moose. All artwork © the artist.",
+        "show_policies": true
+      }
+    }
   },
-  "order": ["work_with_me", "newsletter", "footer"]
+  "order": [
+    "work_with_me",
+    "newsletter",
+    "footer"
+  ]
 }

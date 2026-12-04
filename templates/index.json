@@ -1,30 +1,167 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
-    "hero": { "type": "am-hero", "settings": {} },
-    "about": { "type": "am-image-text", "settings": { "link": "shopify://pages/about" } },
+    "hero": {
+      "type": "am-hero",
+      "settings": {
+        "heading": "Expressive landscapes exploring the joy of nature, painted outside",
+        "text": "<p>Plein air oil paintings made on location and inspired by the wild places I love.</p>",
+        "image": "shopify://shop_images/AGB_7229.jpg",
+        "button_label_1": "Shop Art & Kits",
+        "button_link_1": "",
+        "button_label_2": "View Collections",
+        "button_link_2": ""
+      }
+    },
+    "about": {
+      "type": "am-image-text",
+      "settings": {
+        "image": "shopify://shop_images/DSC_1392_copy_1.png",
+        "image_ratio": "517 / 565",
+        "image_right": false,
+        "rounded": false,
+        "background": "bg",
+        "eyebrow": "About the artist, Alexa Musso",
+        "heading": "Painting outside to capture the feeling of the places I love",
+        "heading_style": "h2",
+        "details": "",
+        "quote": "",
+        "text": "<p>I’m a contemporary landscape painter and designer based in Arvada, Colorado. My work is largely inspired by time spent outdoors, painting en plein air with oils, watercolor and gouache whenever possible.</p><p>My work is focused on capturing moments of presence and memory over perfection. Each piece I create is a love letter to the land and an invitation to get outside and notice it.</p>",
+        "button_label_1": "",
+        "button_link_1": "",
+        "button_label_2": "",
+        "button_link_2": "",
+        "link_label": "Read my story & process",
+        "link": "shopify://pages/about",
+        "link_style": "arrow"
+      }
+    },
     "collections": {
       "type": "am-collection-cards",
       "blocks": {
-        "c1": { "type": "collection", "settings": { "title": "Wildflower Dreams" } },
-        "c2": { "type": "collection", "settings": { "title": "Plein Air in the South" } },
-        "c3": { "type": "collection", "settings": { "title": "The Mountains are Home" } }
+        "c1": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "title": "Wildflower Dreams"
+          }
+        },
+        "c2": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "title": "Plein Air in the South"
+          }
+        },
+        "c3": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "title": "The Mountains are Home"
+          }
+        }
       },
-      "block_order": ["c1", "c2", "c3"],
-      "settings": {}
+      "block_order": [
+        "c1",
+        "c2",
+        "c3"
+      ],
+      "settings": {
+        "eyebrow": "Gallery Archive",
+        "heading": "Explore by collection",
+        "link_label": "View all collections",
+        "link": "",
+        "card_link_label": "Explore collection"
+      }
     },
     "airplein": {
       "type": "am-airplein",
       "blocks": {
-        "chip1": { "type": "chip", "settings": { "label": "Record your sessions", "icon": "record", "color": "blue" } },
-        "chip2": { "type": "chip", "settings": { "label": "Map your favorite spots", "icon": "map", "color": "pink" } },
-        "chip3": { "type": "chip", "settings": { "label": "Streaks", "icon": "fire", "color": "blue" } },
-        "chip4": { "type": "chip", "settings": { "label": "Weekly challenges", "icon": "calendar", "color": "green" } },
-        "chip5": { "type": "chip", "settings": { "label": "Find friends to paint with", "icon": "friends", "color": "blue" } }
+        "chip1": {
+          "type": "chip",
+          "settings": {
+            "label": "Record your sessions",
+            "icon": "record",
+            "color": "blue"
+          }
+        },
+        "chip2": {
+          "type": "chip",
+          "settings": {
+            "label": "Map your favorite spots",
+            "icon": "map",
+            "color": "pink"
+          }
+        },
+        "chip3": {
+          "type": "chip",
+          "settings": {
+            "label": "Streaks",
+            "icon": "fire",
+            "color": "blue"
+          }
+        },
+        "chip4": {
+          "type": "chip",
+          "settings": {
+            "label": "Weekly challenges",
+            "icon": "calendar",
+            "color": "green"
+          }
+        },
+        "chip5": {
+          "type": "chip",
+          "settings": {
+            "label": "Find friends to paint with",
+            "icon": "friends",
+            "color": "blue"
+          }
+        }
       },
-      "block_order": ["chip1", "chip2", "chip3", "chip4", "chip5"],
-      "settings": { "learn_more_link": "https://airplein.com" }
+      "block_order": [
+        "chip1",
+        "chip2",
+        "chip3",
+        "chip4",
+        "chip5"
+      ],
+      "settings": {
+        "wordmark": "airplein",
+        "app_icon": "shopify://shop_images/Web_Icon_Assets_App_Icon_4f213917-5fe4-4cbc-af7e-9aa9f4bd12b6.svg",
+        "heading": "Get outside and make art a habit",
+        "text": "<p>Airplein is the app my husband and I are building together to help artists draw and paint from life while creating a consistent creative habit they can be proud of.</p><p>Available for free for any medium, any skill level.</p>",
+        "app_store_link": "",
+        "learn_more_label": "Learn More",
+        "learn_more_link": "https://airplein.com",
+        "screen_image": "shopify://shop_images/IMG_6794_1.png",
+        "mascot_image": "shopify://shop_images/Phone_mockup_drop_in_airplein_screenshot.png"
+      }
     },
-    "shop": { "type": "am-product-grid", "settings": { "collection": "all", "limit": 4 } }
+    "shop": {
+      "type": "am-product-grid",
+      "settings": {
+        "eyebrow": "Shop",
+        "heading": "Originals and watercolor kits",
+        "collection": "all",
+        "limit": 4,
+        "link_label": "Shop all",
+        "link": ""
+      }
+    }
   },
-  "order": ["hero", "about", "collections", "airplein", "shop"]
+  "order": [
+    "hero",
+    "about",
+    "collections",
+    "airplein",
+    "shop"
+  ]
 }
