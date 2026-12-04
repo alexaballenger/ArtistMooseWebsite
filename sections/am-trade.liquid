@@ -1,0 +1,43 @@
+{%- comment -%} Figma "Trade & venues": full-height room-set photo left, trade program copy right. {%- endcomment -%}
+<section class="am-trade" id="trade">
+  <div class="am-trade__media am-media">
+    {%- if section.settings.image != blank -%}
+      {{ section.settings.image | image_url: width: 1600 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 50vw, 100vw', widths: '600, 900, 1200, 1600', alt: section.settings.image.alt | default: section.settings.heading }}
+    {%- else -%}
+      {{ 'lifestyle-2' | placeholder_svg_tag: 'placeholder-svg' }}
+    {%- endif -%}
+  </div>
+  <div class="am-trade__copy">
+    {%- if section.settings.eyebrow != blank -%}<p class="am-eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+    <h2 class="am-h2">{{ section.settings.heading | escape }}</h2>
+    <div class="am-body">{{ section.settings.text }}</div>
+    {%- if section.blocks.size > 0 -%}
+      <ul class="am-dash-list" role="list">
+        {%- for block in section.blocks -%}<li {{ block.shopify_attributes }}>{{ block.settings.text | escape }}</li>{%- endfor -%}
+      </ul>
+    {%- endif -%}
+    {%- if section.settings.button_label != blank -%}
+      <a href="{{ section.settings.button_link | default: '#' }}" class="am-btn am-btn--primary">{{ section.settings.button_label | escape }}</a>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Trade program",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Room-set photo", "info": "A painting styled with furniture." },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "For furniture stores & designers" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Art that completes the room" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Partner with Artist Moose to style showrooms and room sets with original oil landscapes and curated prints.</p>" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Request the Trade Lookbook" },
+    { "type": "url", "id": "button_link", "label": "Button link", "info": "e.g. mailto:hello@artistmoose.com?subject=Trade%20lookbook" }
+  ],
+  "blocks": [ { "type": "point", "name": "List item", "settings": [ { "type": "text", "id": "text", "label": "Text", "default": "Consignment and wholesale options" } ] } ],
+  "presets": [ { "name": "Trade program", "blocks": [
+    { "type": "point", "settings": { "text": "Consignment and wholesale options" } },
+    { "type": "point", "settings": { "text": "Collections curated to your floor sets" } },
+    { "type": "point", "settings": { "text": "Framed and ready to hang" } }
+  ] } ]
+}
+{% endschema %}

@@ -1,0 +1,44 @@
+{%- comment -%}
+  Figma "Collection statement": eyebrow, title and details on the left; italic lead + description on the right.
+  On a collection page it reads the collection's own content:
+    title       -> collection title
+    description -> collection description (Products > Collections > Description)
+    eyebrow     -> metafield custom.eyebrow  (e.g. "2026 Plein Air Collection")
+    details     -> metafield custom.details  (e.g. "16 works · oil, painted on location")
+    lead        -> metafield custom.lead     (the italic sentence)
+  Section settings fill in anything left empty.
+{%- endcomment -%}
+{%- liquid
+  assign c = collection
+  assign eyebrow = c.metafields.custom.eyebrow.value | default: section.settings.eyebrow
+  assign title = section.settings.title | default: c.title
+  assign details = c.metafields.custom.details.value | default: section.settings.details
+  assign lead = c.metafields.custom.lead.value | default: section.settings.lead
+  assign body = c.description | default: section.settings.text
+-%}
+<section class="am-statement">
+  <div class="am-statement__title">
+    {%- if eyebrow != blank -%}<p class="am-eyebrow">{{ eyebrow | escape }}</p>{%- endif -%}
+    <h2 class="am-h2">{{ title | escape }}</h2>
+    {%- if details != blank -%}<p class="am-small">{{ details | escape }}</p>{%- endif -%}
+  </div>
+  <div class="am-statement__text">
+    {%- if lead != blank -%}<p class="am-quote am-quote--ink">{{ lead | escape }}</p>{%- endif -%}
+    <div class="am-body">{{ body }}</div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection statement",
+  "settings": [
+    { "type": "paragraph", "content": "On collection pages this reads the collection's title, description and its custom.eyebrow, custom.details and custom.lead metafields. These settings are fallbacks." },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "text", "id": "title", "label": "Title override" },
+    { "type": "text", "id": "details", "label": "Details line" },
+    { "type": "text", "id": "lead", "label": "Italic lead" },
+    { "type": "richtext", "id": "text", "label": "Text" }
+  ],
+  "presets": [ { "name": "Collection statement" } ]
+}
+{% endschema %}

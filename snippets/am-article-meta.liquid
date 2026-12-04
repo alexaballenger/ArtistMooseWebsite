@@ -1,0 +1,35 @@
+{%- comment -%}
+  Splits an article's tags into categories (tags written "category:Plein air") and topic tags.
+  Outputs nothing; sets am_categories (array) and am_topics (array) for the caller via capture is not possible,
+  so callers use the strings returned below.
+  mode: 'eyebrow' -> "PLEIN AIR · PROCESS"   'crumbs' -> "Plein air / Process"   'pills' -> topic pills
+{%- endcomment -%}
+{%- liquid
+  assign cats = ''
+  assign topics = ''
+  for tag in article.tags
+    assign t = tag | downcase
+    if t contains 'category:'
+      assign name = tag | split: ':' | last | strip
+      assign cats = cats | append: name | append: '|'
+    else
+      assign topics = topics | append: tag | append: '|'
+    endif
+  endfor
+  assign cat_list = cats | split: '|'
+  assign topic_list = topics | split: '|'
+-%}
+{%- case mode -%}
+  {%- when 'eyebrow' -%}
+    {%- for c in cat_list -%}{{ c | escape }}{% unless forloop.last %}&nbsp;&nbsp;·&nbsp;&nbsp;{% endunless %}{%- endfor -%}
+  {%- when 'crumbs' -%}
+    {%- for c in cat_list -%}&nbsp;&nbsp;/&nbsp;&nbsp;<a href="{{ blog.url }}/tagged/{{ 'category:' | append: c | handle }}">{{ c | escape }}</a>{%- endfor -%}
+  {%- when 'pills' -%}
+    {%- if topic_list.size > 0 -%}
+      <ul class="am-tags" role="list">
+        {%- for t in topic_list -%}
+          <li><a class="am-tag" href="{{ blog.url }}/tagged/{{ t | handle }}">{{ t | escape }}</a></li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+{%- endcase -%}

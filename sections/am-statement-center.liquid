@@ -1,0 +1,25 @@
+{%- comment -%} Figma "Artist statement": centered moth mark, eyebrow, large quote, small text, linen background. {%- endcomment -%}
+<section class="am-section am-bg--{{ section.settings.background }} am-center">
+  {%- if section.settings.image != blank -%}
+    {{ section.settings.image | image_url: width: 300 | image_tag: width: 120, height: nil, loading: 'lazy', class: 'am-center__mark', alt: '', style: 'height:auto' }}
+  {%- endif -%}
+  {%- if section.settings.eyebrow != blank -%}<p class="am-eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+  <p class="am-h2 am-center__quote">{{ section.settings.heading | escape }}</p>
+  {%- if section.settings.text != blank -%}<div class="am-body am-center__text">{{ section.settings.text }}</div>{%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Centered statement",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Small mark (e.g. moose-moth)" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Artist statement" },
+    { "type": "textarea", "id": "heading", "label": "Statement", "default": "I paint the emotional atmosphere of wild places all around us, capturing not just how they look, but how it feels to remember them once you’ve left." },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Artist Moose is my creative practice as a contemporary impressionist landscape artist and designer based in Arvada, Colorado.</p>" },
+    { "type": "select", "id": "background", "label": "Background", "default": "alt", "options": [
+      { "value": "bg", "label": "Warm white" }, { "value": "alt", "label": "Linen" }
+    ] }
+  ],
+  "presets": [ { "name": "Centered statement" } ]
+}
+{% endschema %}

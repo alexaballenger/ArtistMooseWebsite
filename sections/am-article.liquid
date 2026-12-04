@@ -1,0 +1,86 @@
+{%- comment -%}
+  Figma "Journal Post": breadcrumb, H1, italic dek, byline, tag pills, hero image + caption,
+  article body (880px column), inline airplein callout, author box.
+  Post fields used:
+    Title, Content, Excerpt (shown as the italic dek), Featured image (+ alt text),
+    Tags: "category:Plein air" tags become the breadcrumb; other tags become pills.
+    Metafield custom.hero_caption (optional caption under the image).
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign words = article.content | strip_html | split: ' ' | size
+  assign minutes = words | divided_by: 200 | at_least: 1
+  assign caption = article.metafields.custom.hero_caption.value
+-%}
+<article class="am-article">
+  <header class="am-article__head">
+    <p class="am-small am-article__crumbs">
+      <a href="{{ blog.url }}">{{ blog.title | escape }}</a>{% render 'am-article-meta', article: article, blog: blog, mode: 'crumbs' %}
+    </p>
+    <h1 class="am-display">{{ article.title | escape }}</h1>
+    {%- if article.excerpt != blank -%}<p class="am-quote">{{ article.excerpt | strip_html | escape }}</p>{%- endif -%}
+    <p class="am-small">By {{ article.author | escape }}&nbsp;&nbsp;·&nbsp;&nbsp;{{ article.published_at | date: '%b %Y' }}&nbsp;&nbsp;·&nbsp;&nbsp;{{ minutes }} min read</p>
+    {% render 'am-article-meta', article: article, blog: blog, mode: 'pills' %}
+  </header>
+
+  {%- if article.image -%}
+    <figure class="am-article__hero">
+      <div class="am-media" style="aspect-ratio: {{ article.image.aspect_ratio | default: 1.57 }};">
+        {{ article.image | image_url: width: 1800 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '(min-width: 990px) 880px, 100vw', widths: '400, 700, 900, 1300, 1800', alt: article.image.alt | default: article.title }}
+      </div>
+      {%- if caption != blank -%}<figcaption class="am-small">{{ caption | escape }}</figcaption>{%- endif -%}
+    </figure>
+  {%- endif -%}
+
+  <div class="am-article__body am-rte">
+    {%- liquid
+      assign parts = article.content | split: '<h2'
+      assign insert_before = s.callout_position | plus: 0
+      if s.show_callout == false
+        assign insert_before = 0
+      endif
+    -%}
+    {%- for part in parts -%}
+      {%- if forloop.index0 > 0 and forloop.index0 == insert_before -%}
+        {% render 'am-ap-promo', size: 'callout', app_icon: s.app_icon, heading: s.callout_heading, text: s.callout_text, app_store_link: s.app_store_link, learn_more_link: s.learn_more_link %}
+      {%- endif -%}
+      {%- if forloop.index0 > 0 -%}{{ '<h2' }}{%- endif -%}{{ part }}
+    {%- endfor -%}
+    {%- if s.show_callout and parts.size <= insert_before -%}
+      {% render 'am-ap-promo', size: 'callout', app_icon: s.app_icon, heading: s.callout_heading, text: s.callout_text, app_store_link: s.app_store_link, learn_more_link: s.learn_more_link %}
+    {%- endif -%}
+
+    <aside class="am-author">
+      {%- if s.author_photo != blank -%}
+        {{ s.author_photo | image_url: width: 160 | image_tag: width: 72, height: 72, loading: 'lazy', class: 'am-author__photo', alt: s.author_name }}
+      {%- endif -%}
+      <div class="am-author__text">
+        <p class="am-h3">{{ s.author_name | escape }}</p>
+        <p class="am-small">{{ s.author_bio | escape }}</p>
+        {%- if s.author_link_label != blank -%}<a href="{{ s.author_link | default: '#' }}" class="am-textlink">{{ s.author_link_label | escape }}&nbsp;&nbsp;→</a>{%- endif -%}
+      </div>
+    </aside>
+  </div>
+</article>
+
+{% schema %}
+{
+  "name": "Journal post",
+  "settings": [
+    { "type": "header", "content": "airplein callout" },
+    { "type": "checkbox", "id": "show_callout", "label": "Show airplein callout in the post", "default": true },
+    { "type": "range", "id": "callout_position", "label": "Place callout before heading number", "min": 1, "max": 6, "step": 1, "default": 3, "info": "Counts the H2 headings in the post. If the post has fewer, it goes at the end." },
+    { "type": "image_picker", "id": "app_icon", "label": "App icon" },
+    { "type": "text", "id": "callout_heading", "label": "Heading", "default": "Packed your kit? Make plein air a habit." },
+    { "type": "textarea", "id": "callout_text", "label": "Text", "default": "Time your sessions, keep a streak going and pin every spot you paint. Free on iPhone, for any medium and any skill level." },
+    { "type": "url", "id": "app_store_link", "label": "App Store link" },
+    { "type": "url", "id": "learn_more_link", "label": "Learn More link" },
+    { "type": "header", "content": "Author box" },
+    { "type": "image_picker", "id": "author_photo", "label": "Photo" },
+    { "type": "text", "id": "author_name", "label": "Name", "default": "Alexa Musso" },
+    { "type": "textarea", "id": "author_bio", "label": "Bio", "default": "Plein air oil painter based in Arvada, Colorado, painting expressive impasto landscapes inspired by a love of nature." },
+    { "type": "text", "id": "author_link_label", "label": "Link label", "default": "More about Alexa" },
+    { "type": "url", "id": "author_link", "label": "Link" }
+  ]
+}
+{% endschema %}

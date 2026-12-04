@@ -124,14 +124,26 @@
 {%- comment -%} Mobile sticky bottom bar {%- endcomment -%}
 {%- if section.blocks.size > 0 and section.settings.show_bottom_bar -%}
   <nav class="am-tabbar" aria-label="Quick links">
+    {%- liquid
+      assign any_current = false
+      for block in section.blocks
+        if block.settings.link != blank and request.path contains block.settings.link and block.settings.link != '/'
+          assign any_current = true
+        endif
+      endfor
+    -%}
     {%- for block in section.blocks -%}
       {%- liquid
         assign is_current = false
-        if block.settings.link != blank and request.path == block.settings.link
+        if block.settings.link != blank and request.path contains block.settings.link and block.settings.link != '/'
           assign is_current = true
         endif
+        assign highlight = is_current
+        if any_current == false and block.settings.highlight
+          assign highlight = true
+        endif
       -%}
-      <a href="{{ block.settings.link | default: '#' }}" class="am-tabbar__tab{% if block.settings.highlight %} is-highlight{% endif %}" {{ block.shopify_attributes }}{% if is_current %} aria-current="page"{% endif %}>
+      <a href="{{ block.settings.link | default: '#' }}" class="am-tabbar__tab{% if highlight %} is-highlight{% endif %}" {{ block.shopify_attributes }}{% if is_current %} aria-current="page"{% endif %}>
         {% render 'am-icon', name: block.settings.icon %}
         <span>{{ block.settings.label | escape }}</span>
       </a>
@@ -199,7 +211,7 @@
             { "value": "mail", "label": "Mail" }
           ]
         },
-        { "type": "checkbox", "id": "highlight", "label": "Highlight (dark pill)", "default": false }
+        { "type": "checkbox", "id": "highlight", "label": "Highlight when no tab matches the current page", "default": false }
       ]
     }
   ]

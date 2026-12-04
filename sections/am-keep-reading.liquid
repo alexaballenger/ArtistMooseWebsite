@@ -1,0 +1,36 @@
+{%- comment -%} Figma "Keep reading": 3 other journal posts. {%- endcomment -%}
+{%- liquid
+  assign shown = 0
+-%}
+{%- if blog.articles_count > 1 -%}
+<section class="am-section am-keep">
+  <div class="am-container">
+    <h2 class="am-h2 am-keep__title">{{ section.settings.heading | escape }}</h2>
+    <div class="am-tri">
+      {%- for a in blog.articles -%}
+        {%- if a.id != article.id and shown < 3 -%}
+          {%- assign shown = shown | plus: 1 -%}
+          <a href="{{ a.url }}" class="am-mini am-mini--post">
+            <div class="am-media am-mini__media">
+              {%- if a.image -%}
+                {{ a.image | image_url: width: 800 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 30vw, 100vw', widths: '400, 600, 800', alt: a.image.alt | default: a.title }}
+              {%- endif -%}
+            </div>
+            {%- capture cats %}{% render 'am-article-meta', article: a, blog: blog, mode: 'eyebrow' %}{% endcapture -%}
+            {%- if cats != blank -%}<p class="am-eyebrow">{{ cats }}</p>{%- endif -%}
+            <p class="am-h3">{{ a.title | escape }}</p>
+            <span class="am-textlink">Read more&nbsp;&nbsp;→</span>
+          </a>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Keep reading",
+  "settings": [ { "type": "text", "id": "heading", "label": "Heading", "default": "Keep reading" } ]
+}
+{% endschema %}

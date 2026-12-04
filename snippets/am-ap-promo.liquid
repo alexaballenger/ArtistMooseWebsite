@@ -1,0 +1,23 @@
+{%- comment -%}
+  airplein promo panel used in the Journal (band) and inside posts (callout).
+  size: 'band' | 'callout'
+{%- endcomment -%}
+<div class="am-apb am-apb--{{ size }}">
+  <div class="am-apb__brand">
+    {%- if app_icon != blank -%}
+      {{ app_icon | image_url: width: 200 | image_tag: loading: 'lazy', class: 'am-apb__icon', alt: '' }}
+    {%- endif -%}
+    <span class="am-apb__wordmark">airplein</span>
+  </div>
+  <p class="am-apb__title">{{ heading | escape }}</p>
+  <p class="am-apb__text">{{ text | escape }}</p>
+  <div class="am-ap__ctas">
+    {%- if app_store_link != blank -%}
+      <a href="{{ app_store_link }}" class="am-ap__badge" target="_blank" rel="noopener">
+        {% render 'am-icon', name: 'apple' %}
+        <span><small>Download on the</small><strong>App Store</strong></span>
+      </a>
+    {%- endif -%}
+    <a href="{{ learn_more_link | default: 'https://airplein.com' }}" class="am-btn am-btn--secondary" target="_blank" rel="noopener">Learn More</a>
+  </div>
+</div>

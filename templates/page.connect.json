@@ -1,0 +1,26 @@
+{
+  "sections": {
+    "intro": { "type": "am-page-intro", "settings": { "heading": "Connect", "tagline": "Commissions, galleries, trade partnerships, or just to say hello." } },
+    "offers": {
+      "type": "am-offer-cards",
+      "blocks": {
+        "o1": { "type": "offer", "settings": { "eyebrow": "Commissions", "heading": "A landscape painted for your space", "text": "<p>Choose a place that matters to you. I’ll paint it in thick, expressive oils, from study to finished original in three simple steps.</p>", "button_label": "Start a Commission", "button_link": "#AmInquiryForm" } },
+        "o2": { "type": "offer", "settings": { "eyebrow": "Watercolor kits", "heading": "Everything you need to paint outside", "text": "<p>A compact watercolor kit made for trails and parks, with a step-by-step guide. A great gift for beginners.</p>", "button_label": "Shop Kits", "button_link": "shopify://collections/all" } },
+        "o3": { "type": "offer", "settings": { "eyebrow": "airplein", "heading": "Make painting outside a habit", "text": "<p>Time your sessions, keep a streak, take on weekly challenges and map every spot you paint. Free on iPhone.</p>", "button_label": "Get airplein", "button_link": "https://airplein.com" } }
+      },
+      "block_order": ["o1", "o2", "o3"],
+      "settings": {}
+    },
+    "trade": {
+      "type": "am-trade",
+      "blocks": {
+        "p1": { "type": "point", "settings": { "text": "Consignment and wholesale options" } },
+        "p2": { "type": "point", "settings": { "text": "Collections curated to your floor sets" } },
+        "p3": { "type": "point", "settings": { "text": "Framed and ready to hang" } }
+      },
+      "block_order": ["p1", "p2", "p3"],
+      "settings": { "button_link": "mailto:hello@artistmoose.com?subject=Trade%20lookbook" }
+    }
+  },
+  "order": ["intro", "offers", "trade"]
+}

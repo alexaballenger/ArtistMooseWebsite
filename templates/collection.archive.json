@@ -1,0 +1,8 @@
+{
+  "sections": {
+    "intro": { "type": "am-gallery-intro", "settings": { "menu": "gallery" } },
+    "statement": { "type": "am-collection-statement", "settings": { "eyebrow": "Studio Archive", "details": "2016 – 2026" } },
+    "grid": { "type": "am-artwork-grid", "settings": { "layout": "square", "show_commission_card": false } }
+  },
+  "order": ["intro", "statement", "grid"]
+}

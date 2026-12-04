@@ -1,0 +1,20 @@
+{%- comment -%} Figma "Journal airplein band": compact airplein panel. {%- endcomment -%}
+<section class="am-section am-apb-section">
+  <div class="am-container">
+    {% render 'am-ap-promo', size: 'band', app_icon: section.settings.app_icon, heading: section.settings.heading, text: section.settings.text, app_store_link: section.settings.app_store_link, learn_more_link: section.settings.learn_more_link %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "airplein band",
+  "settings": [
+    { "type": "image_picker", "id": "app_icon", "label": "App icon" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Build your own plein air habit" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "airplein is the free iPhone app Sam and I are building to help you get outside and paint, draw or sketch more often. Any medium, any skill level." },
+    { "type": "url", "id": "app_store_link", "label": "App Store link", "info": "Leave empty to hide the badge until the app is live." },
+    { "type": "url", "id": "learn_more_link", "label": "Learn More link" }
+  ],
+  "presets": [ { "name": "airplein band" } ]
+}
+{% endschema %}

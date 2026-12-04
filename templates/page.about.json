@@ -1,0 +1,39 @@
+{
+  "sections": {
+    "hero": { "type": "am-image-text", "settings": {
+      "image_ratio": "640 / 760", "image_right": true, "rounded": true, "background": "bg",
+      "eyebrow": "About the artist", "heading": "Alexa Musso", "heading_style": "display",
+      "details": "Colorado landscape painter  ·  Arvada, Colorado",
+      "quote": "Painting landscapes as they feel, not just as they are.",
+      "text": "",
+      "button_label_1": "Shop Art & Kits", "button_link_1": "shopify://collections/all",
+      "button_label_2": "Get Airplein", "button_link_2": "https://airplein.com",
+      "link_label": ""
+    } },
+    "statement": { "type": "am-statement-center", "settings": {} },
+    "story": {
+      "type": "am-story",
+      "blocks": {
+        "f1": { "type": "fact", "settings": { "label": "Based in", "value": "Arvada, Colorado" } },
+        "f2": { "type": "fact", "settings": { "label": "Studied", "value": "Environmental Studies, CU Boulder" } },
+        "f3": { "type": "fact", "settings": { "label": "Roots", "value": "Southwest Florida" } },
+        "f4": { "type": "fact", "settings": { "label": "Practice", "value": "En plein air, in oils" } }
+      },
+      "block_order": ["f1", "f2", "f3", "f4"],
+      "settings": {}
+    },
+    "work_now": { "type": "am-image-text", "settings": {
+      "image_ratio": "577 / 614", "image_right": false, "background": "bg",
+      "eyebrow": "My work now", "heading": "Painted as if remembered from a dream", "heading_style": "h2",
+      "text": "<p>Everything I practiced and studied over the years has led to the work I share today.</p><p>I paint the natural world as if it were remembered from a dream: loose brushstrokes, softened edges, and layered color that evoke familiarity and emotion rather than strict realism. My paintings aren’t meant to be exact replicas of a place, but sensory impressions of what it felt like to be there.</p>",
+      "link_label": "Explore the collections", "link": "shopify://collections", "link_style": "arrow"
+    } },
+    "life": { "type": "am-image-text", "settings": {
+      "image_ratio": "560 / 680", "image_right": true, "rounded": true, "background": "alt",
+      "eyebrow": "Life outside of work", "heading": "Trails, skis, and two very good dogs", "heading_style": "h2",
+      "text": "<p>When I’m not painting, I enjoy hiking, skiing, trail running, and exploring with my husband Sam and our two dogs, Rocket and Hazel.</p><p>My husband and I are also building our own software designed to help artists spend more time outdoors creating, while making it easier for new artists to begin a painting practice of their own.</p><p>Encouraging creativity in nature, both for myself and for others, is one of the most meaningful parts of my work.</p>",
+      "link_label": "Check out Airplein", "link": "https://airplein.com", "link_style": "pill"
+    } }
+  },
+  "order": ["hero", "statement", "story", "work_now", "life"]
+}

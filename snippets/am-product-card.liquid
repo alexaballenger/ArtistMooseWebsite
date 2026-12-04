@@ -13,7 +13,6 @@
       assign badge = product.type
     endif
   endif
-  assign placeholder_name = 'product-' | append: index | default: 'product-1'
 -%}
 <a href="{{ product.url | default: '#' }}" class="am-pcard">
   <div class="am-pcard__media am-media">
