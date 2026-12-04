@@ -1,0 +1,41 @@
+{%- comment -%} Figma "About the artist": photo left, eyebrow + heading + text + link right. {%- endcomment -%}
+<section class="am-section">
+  <div class="am-container am-split{% if section.settings.image_right %} am-split--reverse{% endif %}">
+    <div class="am-split__media am-media" style="aspect-ratio: {{ section.settings.image_ratio }};">
+      {%- if section.settings.image != blank -%}
+        {{ section.settings.image | image_url: width: 1400 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 45vw, 100vw', widths: '500, 800, 1100, 1400', alt: section.settings.image.alt | default: section.settings.heading }}
+      {%- else -%}
+        {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+      {%- endif -%}
+    </div>
+    <div class="am-split__copy">
+      {%- if section.settings.eyebrow != blank -%}<p class="am-eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+      <h2 class="am-h2">{{ section.settings.heading | escape }}</h2>
+      <div class="am-body">{{ section.settings.text }}</div>
+      {%- if section.settings.link_label != blank -%}
+        <a href="{{ section.settings.link | default: '#' }}" class="am-eyebrow">{{ section.settings.link_label | escape }} →</a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Image with text",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "select", "id": "image_ratio", "label": "Image shape", "default": "517 / 565", "options": [
+      { "value": "517 / 565", "label": "Portrait" },
+      { "value": "1 / 1", "label": "Square" },
+      { "value": "4 / 3", "label": "Landscape" }
+    ] },
+    { "type": "checkbox", "id": "image_right", "label": "Image on the right", "default": false },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "About the artist, Alexa Musso" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Painting outside to capture the feeling of the places I love" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>I’m a contemporary landscape painter and designer based in Arvada, Colorado. My work is largely inspired by time spent outdoors, painting en plein air with oils, watercolor and gouache whenever possible.</p><p>My work is focused on capturing moments of presence and memory over perfection. Each piece I create is a love letter to the land and an invitation to get outside and notice it.</p>" },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "Read my story & process" },
+    { "type": "url", "id": "link", "label": "Link" }
+  ],
+  "presets": [ { "name": "Image with text (About the artist)" } ]
+}
+{% endschema %}

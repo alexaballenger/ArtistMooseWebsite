@@ -1,0 +1,45 @@
+{%- comment -%} Figma "Sign-off footer": moose-moth mark, social pills, copyright. {%- endcomment -%}
+<footer class="am-footer">
+  <a href="{{ routes.root_url }}" class="am-footer__mark" aria-label="{{ shop.name | escape }} home">
+    {%- if section.settings.logo != blank -%}
+      {{ section.settings.logo | image_url: width: 600 | image_tag: width: 300, height: nil, loading: 'lazy', alt: shop.name, style: 'height:auto' }}
+    {%- else -%}
+      <span class="am-h3">{{ shop.name | escape }}</span>
+    {%- endif -%}
+  </a>
+  <div class="am-pill-row am-footer__socials">
+    {%- if settings.social_instagram_link != blank -%}
+      <a class="am-pill" href="{{ settings.social_instagram_link }}" target="_blank" rel="noopener">{% render 'am-icon', name: 'instagram' %}Instagram</a>
+    {%- endif -%}
+    {%- if settings.social_tiktok_link != blank -%}
+      <a class="am-pill" href="{{ settings.social_tiktok_link }}" target="_blank" rel="noopener">{% render 'am-icon', name: 'tiktok' %}TikTok</a>
+    {%- endif -%}
+    {%- if section.settings.linkedin_link != blank -%}
+      <a class="am-pill" href="{{ section.settings.linkedin_link }}" target="_blank" rel="noopener">{% render 'am-icon', name: 'linkedin' %}LinkedIn</a>
+    {%- endif -%}
+    {%- if section.settings.email != blank -%}
+      <a class="am-pill" href="mailto:{{ section.settings.email }}">{% render 'am-icon', name: 'email' %}Email</a>
+    {%- endif -%}
+  </div>
+  <p class="am-small am-footer__copy">© {{ 'now' | date: '%Y' }} {{ section.settings.copyright | escape }}</p>
+  {%- if section.settings.show_policies and shop.policies.size > 0 -%}
+    <ul class="am-footer__policies" role="list">
+      {%- for policy in shop.policies -%}
+        <li><a href="{{ policy.url }}">{{ policy.title | escape }}</a></li>
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
+</footer>
+
+{% schema %}
+{
+  "name": "Sign-off footer",
+  "settings": [
+    { "type": "image_picker", "id": "logo", "label": "Moose-moth logo" },
+    { "type": "url", "id": "linkedin_link", "label": "LinkedIn link" },
+    { "type": "text", "id": "email", "label": "Email", "default": "hello@artistmoose.com" },
+    { "type": "text", "id": "copyright", "label": "Copyright line", "default": "Alexa Musso · Artist Moose. All artwork © the artist." },
+    { "type": "checkbox", "id": "show_policies", "label": "Show store policy links", "default": true, "info": "Shipping, refund and privacy policies from Settings > Policies." }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,37 @@
+{%- comment -%}
+  Figma "Card/Product": image with a pill badge, title, price.
+  Badge text: product metafield custom.badge (e.g. "Limited · 1 of 50"), else "Sold out", else the product type.
+  Sold-out originals show "Join the Collector’s List" instead of a price.
+  Usage: {% render 'am-product-card', product: product, index: forloop.index %}
+{%- endcomment -%}
+{%- liquid
+  assign badge = product.metafields.custom.badge.value | default: product.metafields.custom.badge
+  if badge == blank
+    if product.available == false
+      assign badge = 'Sold out'
+    else
+      assign badge = product.type
+    endif
+  endif
+  assign placeholder_name = 'product-' | append: index | default: 'product-1'
+-%}
+<a href="{{ product.url | default: '#' }}" class="am-pcard">
+  <div class="am-pcard__media am-media">
+    {%- if product.featured_media -%}
+      {{ product.featured_media | image_url: width: 900 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 22vw, 45vw', widths: '300, 450, 600, 900', alt: product.featured_media.alt | default: product.title }}
+    {%- else -%}
+      {{ 'product-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
+    {%- endif -%}
+    {%- if badge != blank -%}<span class="am-pcard__badge">{{ badge | escape }}</span>{%- endif -%}
+  </div>
+  <p class="am-pcard__title">{{ product.title | default: 'Artwork title' | escape }}</p>
+  <p class="am-small">
+    {%- if product.title == blank -%}
+      $0
+    {%- elsif product.available -%}
+      {%- if product.price_varies -%}From {% endif -%}{{ product.price_min | money_without_trailing_zeros }}
+    {%- else -%}
+      Join the Collector’s List
+    {%- endif -%}
+  </p>
+</a>
