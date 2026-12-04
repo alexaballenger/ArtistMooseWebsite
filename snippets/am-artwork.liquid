@@ -2,13 +2,16 @@
   Figma "Artwork/…": painting + caption (title, medium · size, Inquire / price).
   Medium and size come from product metafields custom.medium and custom.dimensions.
   layout: 'natural' keeps the painting's own shape; 'square' crops to a square tile.
-  Tag a product "layout:full" to show it full width in a natural grid.
+  Tag a product "layout:half" to show a portrait 2-across, or "layout:full" for full width.
 {%- endcomment -%}
 {%- liquid
   assign media = product.featured_media
   assign ratio = media.aspect_ratio | default: 0.75
   assign orient = 'portrait'
   if ratio > 1.05
+    assign orient = 'landscape'
+  endif
+  if product.tags contains 'layout:half'
     assign orient = 'landscape'
   endif
   if product.tags contains 'layout:full'
