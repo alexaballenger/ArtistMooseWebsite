@@ -300,9 +300,9 @@ a.am-eyebrow:hover { text-decoration: underline; text-underline-offset: 4px; }
 }
 .am-ap__copy { flex: 0 1 599px; display: flex; flex-direction: column; gap: 24px; min-width: 0; }
 .am-ap__wordmark { margin: 0; font-weight: 800; font-size: 36px; line-height: 44px; }
-.am-ap__title-row { display: flex; gap: 24px; align-items: flex-start; }
-.am-ap__icon { width: 103px; height: 103px; border-radius: 20px; flex: none; }
-.am .am-ap__title { margin: 0; font-family: var(--ap-font); font-weight: 800; font-size: 48px; line-height: 55px; color: var(--ap-black); }
+.am-ap__title-row { display: flex; gap: 20px; align-items: center; }
+.am-ap__icon { width: 88px; height: 88px; border-radius: 18px; flex: none; }
+.am .am-ap__title { margin: 0; font-family: var(--ap-font); font-weight: 800; font-size: 36px; line-height: 1.2; color: var(--ap-black); }
 .am-ap__text { max-width: 533px; font-weight: 600; font-size: 16px; line-height: 20px; letter-spacing: 0.1px; }
 .am-ap__text p { margin: 0 0 20px; }
 .am-ap__text p:last-child { margin: 0; }
@@ -316,13 +316,15 @@ a.am-eyebrow:hover { text-decoration: underline; text-underline-offset: 4px; }
 .am-ap__badge small { font-weight: 600; font-size: 11px; line-height: 16px; letter-spacing: .5px; color: rgba(255,255,255,.85); }
 .am-ap__badge strong { font-weight: 900; font-size: 16px; line-height: 20px; letter-spacing: .1px; }
 .am-ap__visual-wrap { flex: 1 1 411px; display: flex; justify-content: center; }
-.am-ap__visual { position: relative; width: 411px; height: 530px; flex: none; }
-.am-ap__phone { position: absolute; border: 10px solid var(--ap-black); overflow: hidden; box-sizing: border-box; }
-.am-ap__phone--back { left: 129px; top: 7px; width: 220px; height: 477px; border-radius: 28px; background: #cfd9cf; }
-.am-ap__phone--back img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.am-ap__phone--front { left: -46px; top: 17px; width: 244px; height: 497px; border-radius: 37px; background: #4a4a4a; }
-.am-ap__mascot { position: absolute; left: 26px; top: 96px; width: 151px; height: auto; }
-.am-ap__phone-name { position: absolute; left: 61px; top: 256px; font-weight: 900; font-size: 22px; line-height: 28px; color: #fff; }
+.am-ap__visual { position: relative; width: 411px; height: 530px; flex: none; margin-left: 92px; }
+.am-ap__phone { position: absolute; box-sizing: border-box; }
+.am-ap__phone img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.am-ap__phone.is-empty { border: 10px solid var(--ap-black); overflow: hidden; }
+.am-ap__phone--back { left: 129px; top: 7px; width: 220px; height: 477px; border-radius: 28px; }
+.am-ap__phone--back.is-empty { background: #cfd9cf; }
+.am-ap__phone--front { left: -46px; top: 17px; width: 244px; height: 497px; border-radius: 37px; }
+.am-ap__phone--front.is-empty { background: #4a4a4a; display: flex; align-items: center; justify-content: center; }
+.am-ap__phone-name { font-weight: 900; font-size: 22px; line-height: 28px; color: #fff; }
 .am-ap__chip {
   position: absolute; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
   padding: 8px 16px; border-radius: 999px; box-shadow: 0 0 10px rgba(0,0,0,.25);
@@ -341,11 +343,15 @@ a.am-eyebrow:hover { text-decoration: underline; text-underline-offset: 4px; }
   .am-ap { flex-direction: column; align-items: stretch; padding: 40px 22px; gap: 32px; }
   .am-ap__copy { flex: none; }
   .am-ap__ctas { flex-wrap: nowrap; }
-  .am-ap__title-row { flex-direction: column; }
-  .am .am-ap__title { font-size: 32px; line-height: 52px; }
-  .am-ap__visual { zoom: .62; margin-left: 120px; }
+  .am-ap__title-row { gap: 16px; }
+  .am .am-ap__title { font-size: 26px; line-height: 1.2; }
+  .am-ap__icon { width: 72px; height: 72px; border-radius: 15px; }
+  .am-ap__visual { zoom: .7; }
 }
-@media (max-width: 749px) { .am-ap-section { padding-left: var(--am-gutter); padding-right: var(--am-gutter); } }
+@media (max-width: 749px) {
+  .am-ap-section { padding-left: var(--am-gutter); padding-right: var(--am-gutter); }
+  .am-ap__visual { zoom: .52; }
+}
 
 /* ---------- Gallery ---------- */
 .am-quote { font-family: var(--am-font-serif); font-style: italic; font-size: 26px; line-height: 1.35; color: var(--am-muted); margin: 0; }
