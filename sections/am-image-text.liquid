@@ -1,0 +1,82 @@
+{%- comment -%}
+  Image + text split. Covers Figma "About the artist" (home), "About hero", "My work now"
+  and "Life outside of work" (About page).
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign heading_tag = 'h2'
+  if s.heading_style == 'display'
+    assign heading_tag = 'h1'
+  endif
+-%}
+<section class="am-section am-bg--{{ s.background }}">
+  <div class="am-container am-split{% if s.image_right %} am-split--reverse{% endif %}">
+    <div class="am-split__media am-media{% if s.rounded %} am-media--rounded{% endif %}" style="aspect-ratio: {{ s.image_ratio }};">
+      {%- if s.image != blank -%}
+        {{ s.image | image_url: width: 1400 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 45vw, 100vw', widths: '500, 800, 1100, 1400', alt: s.image.alt | default: s.heading }}
+      {%- else -%}
+        {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+      {%- endif -%}
+    </div>
+    <div class="am-split__copy">
+      {%- if s.eyebrow != blank -%}<p class="am-eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+      <{{ heading_tag }} class="{% if s.heading_style == 'display' %}am-display{% else %}am-h2{% endif %}">{{ s.heading | escape }}</{{ heading_tag }}>
+      {%- if s.details != blank -%}<p class="am-small">{{ s.details | escape }}</p>{%- endif -%}
+      {%- if s.quote != blank -%}<p class="am-quote am-quote--ink">{{ s.quote | escape }}</p>{%- endif -%}
+      {%- if s.text != blank -%}<div class="am-body">{{ s.text }}</div>{%- endif -%}
+      {%- if s.button_label_1 != blank or s.button_label_2 != blank -%}
+        <div class="am-btn-row">
+          {%- if s.button_label_1 != blank -%}<a href="{{ s.button_link_1 | default: '#' }}" class="am-btn am-btn--primary">{{ s.button_label_1 | escape }}</a>{%- endif -%}
+          {%- if s.button_label_2 != blank -%}<a href="{{ s.button_link_2 | default: '#' }}" class="am-btn am-btn--secondary">{{ s.button_label_2 | escape }}</a>{%- endif -%}
+        </div>
+      {%- endif -%}
+      {%- if s.link_label != blank -%}
+        {%- if s.link_style == 'pill' -%}
+          <a href="{{ s.link | default: '#' }}" class="am-pill am-pill--outline">{{ s.link_label | escape }}&nbsp;&nbsp;→</a>
+        {%- else -%}
+          <a href="{{ s.link | default: '#' }}" class="am-eyebrow">{{ s.link_label | escape }} →</a>
+        {%- endif -%}
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Image with text",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "select", "id": "image_ratio", "label": "Image shape", "default": "517 / 565", "options": [
+      { "value": "517 / 565", "label": "Portrait" },
+      { "value": "640 / 760", "label": "Tall portrait" },
+      { "value": "577 / 614", "label": "Near square" },
+      { "value": "560 / 680", "label": "Portrait (about page)" },
+      { "value": "1 / 1", "label": "Square" },
+      { "value": "4 / 3", "label": "Landscape" }
+    ] },
+    { "type": "checkbox", "id": "image_right", "label": "Image on the right", "default": false },
+    { "type": "checkbox", "id": "rounded", "label": "Soft corners on image", "default": false },
+    { "type": "select", "id": "background", "label": "Background", "default": "bg", "options": [
+      { "value": "bg", "label": "Warm white" }, { "value": "alt", "label": "Linen" }
+    ] },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "About the artist, Alexa Musso" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Painting outside to capture the feeling of the places I love" },
+    { "type": "select", "id": "heading_style", "label": "Heading size", "default": "h2", "options": [
+      { "value": "h2", "label": "Section heading" }, { "value": "display", "label": "Page title (large)" }
+    ] },
+    { "type": "text", "id": "details", "label": "Small details line" },
+    { "type": "text", "id": "quote", "label": "Italic line" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>I’m a contemporary landscape painter and designer based in Arvada, Colorado. My work is largely inspired by time spent outdoors, painting en plein air with oils, watercolor and gouache whenever possible.</p><p>My work is focused on capturing moments of presence and memory over perfection. Each piece I create is a love letter to the land and an invitation to get outside and notice it.</p>" },
+    { "type": "text", "id": "button_label_1", "label": "Button 1 label" },
+    { "type": "url", "id": "button_link_1", "label": "Button 1 link" },
+    { "type": "text", "id": "button_label_2", "label": "Button 2 label" },
+    { "type": "url", "id": "button_link_2", "label": "Button 2 link" },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "Read my story & process" },
+    { "type": "url", "id": "link", "label": "Link" },
+    { "type": "select", "id": "link_style", "label": "Link style", "default": "arrow", "options": [
+      { "value": "arrow", "label": "Small caps with arrow" }, { "value": "pill", "label": "White pill" }
+    ] }
+  ],
+  "presets": [ { "name": "Image with text" } ]
+}
+{% endschema %}

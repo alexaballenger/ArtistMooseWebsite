@@ -1,0 +1,44 @@
+{%- comment -%}
+  Figma "Artwork/…": painting + caption (title, medium · size, Inquire / price).
+  Medium and size come from product metafields custom.medium and custom.dimensions.
+  layout: 'natural' keeps the painting's own shape; 'square' crops to a square tile.
+  Tag a product "layout:half" to show a portrait 2-across, or "layout:full" for full width.
+{%- endcomment -%}
+{%- liquid
+  assign media = product.featured_media
+  assign ratio = media.aspect_ratio | default: 0.75
+  assign orient = 'portrait'
+  if ratio > 1.05
+    assign orient = 'landscape'
+  endif
+  if product.tags contains 'layout:half'
+    assign orient = 'landscape'
+  endif
+  if product.tags contains 'layout:full'
+    assign orient = 'full'
+  endif
+  assign medium = product.metafields.custom.medium.value
+  assign dims = product.metafields.custom.dimensions.value
+-%}
+<article class="am-art am-art--{{ orient }}">
+  <a href="{{ product.url }}" class="am-art__media am-media" style="aspect-ratio: {% if layout == 'square' %}1 / 1{% else %}{{ ratio }}{% endif %};">
+    {%- if media -%}
+      {{ media | image_url: width: 1800 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 50vw, 100vw', widths: '400, 600, 900, 1200, 1800', alt: media.alt | default: product.title }}
+    {%- else -%}
+      {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+    {%- endif -%}
+  </a>
+  <div class="am-art__caption">
+    <div class="am-art__details">
+      <h3 class="am-h3 am-art__title"><a href="{{ product.url }}">{{ product.title | escape }}</a></h3>
+      {%- if medium != blank or dims != blank -%}
+        <p class="am-small am-art__medium">{{ medium | escape }}{% if medium != blank and dims != blank %}&nbsp;&nbsp;·&nbsp;&nbsp;{% endif %}{{ dims | escape }}</p>
+      {%- endif -%}
+    </div>
+    {%- if product.available and show_price -%}
+      <a href="{{ product.url }}" class="am-eyebrow am-art__cta">{{ product.price | money_without_trailing_zeros }} →</a>
+    {%- else -%}
+      <a href="{{ inquire_url | default: product.url }}" class="am-eyebrow am-art__cta">Inquire →</a>
+    {%- endif -%}
+  </div>
+</article>

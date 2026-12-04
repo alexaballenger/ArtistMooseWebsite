@@ -1,0 +1,52 @@
+{%- comment -%}
+  Figma "Artwork grid". Natural layout: landscape paintings sit 2 across, portraits 3 across
+  (Alexa's rule: horizontals are never full width unless tagged layout:full).
+  Square layout (Studio Archive): uniform square tiles, 3 across; one per row on phones.
+{%- endcomment -%}
+{%- liquid
+  assign layout = section.settings.layout
+  assign inquire_url = section.settings.inquire_link
+-%}
+<section class="am-artgrid-section">
+  {%- paginate collection.products by 48 -%}
+    <div class="am-artgrid am-artgrid--{{ layout }}">
+      {%- for product in collection.products -%}
+        {% render 'am-artwork', product: product, layout: layout, show_price: section.settings.show_price, inquire_url: inquire_url %}
+      {%- else -%}
+        <p class="am-body">Add paintings to this collection in Products > Collections and they’ll appear here.</p>
+      {%- endfor -%}
+      {%- if section.settings.show_commission_card -%}
+        <div class="am-commission">
+          <p class="am-eyebrow">{{ section.settings.cc_eyebrow | escape }}</p>
+          <h2 class="am-h2">{{ section.settings.cc_heading | escape }}</h2>
+          <div class="am-body">{{ section.settings.cc_text }}</div>
+          <a href="{{ section.settings.cc_link | default: '#' }}" class="am-btn am-btn--primary">{{ section.settings.cc_button | escape }}</a>
+        </div>
+      {%- endif -%}
+    </div>
+    {%- if paginate.pages > 1 -%}
+      <div class="am-pagination">{{ paginate | default_pagination: next: 'Next →', previous: '← Previous' }}</div>
+    {%- endif -%}
+  {%- endpaginate -%}
+</section>
+
+{% schema %}
+{
+  "name": "Artwork grid",
+  "settings": [
+    { "type": "select", "id": "layout", "label": "Layout", "default": "natural", "options": [
+      { "value": "natural", "label": "Natural shapes (2 or 3 across)" },
+      { "value": "square", "label": "Square tiles (Studio Archive)" }
+    ] },
+    { "type": "checkbox", "id": "show_price", "label": "Show price on paintings for sale", "default": false, "info": "Off shows “Inquire →” on every painting." },
+    { "type": "url", "id": "inquire_link", "label": "Inquire link", "info": "Leave empty to open each painting’s page." },
+    { "type": "header", "content": "Commission card" },
+    { "type": "checkbox", "id": "show_commission_card", "label": "Show commission card at the end", "default": true },
+    { "type": "text", "id": "cc_eyebrow", "label": "Eyebrow", "default": "Commissions" },
+    { "type": "text", "id": "cc_heading", "label": "Heading", "default": "Love a piece that’s already found a home?" },
+    { "type": "richtext", "id": "cc_text", "label": "Text", "default": "<p>I paint commissions of the places that matter to you, sized for your room. Share a favorite trail, view or memory and I’ll guide you from study to finished original.</p>" },
+    { "type": "text", "id": "cc_button", "label": "Button label", "default": "Start a Commission" },
+    { "type": "url", "id": "cc_link", "label": "Button link" }
+  ]
+}
+{% endschema %}

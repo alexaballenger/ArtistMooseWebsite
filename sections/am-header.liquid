@@ -1,0 +1,228 @@
+{%- comment -%}
+  Artist Moose header.
+  Desktop (Figma "Header / Nav"): wordmark left, moth mark + menu centered, cart + CTA right.
+  Mobile (Figma "Mobile header (sticky)" + "Mobile menu (open)"): menu / moth / bag, full-screen menu.
+{%- endcomment -%}
+{{ 'am-header.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign menu = section.settings.menu
+  assign cta_link = section.settings.cta_link | default: '#'
+-%}
+
+<header class="am-header" data-am-header>
+  {%- comment -%} Desktop {%- endcomment -%}
+  <div class="am-header__desktop">
+    <a href="{{ routes.root_url }}" class="am-header__wordmark">{{ section.settings.wordmark | default: shop.name | escape }}</a>
+
+    <div class="am-header__center">
+      <a href="{{ routes.root_url }}" class="am-header__mark" aria-label="{{ shop.name | escape }} home">
+        {%- if section.settings.logo != blank -%}
+          {{ section.settings.logo | image_url: width: 400 | image_tag: width: section.settings.logo_width, height: nil, loading: 'eager', alt: shop.name, style: 'height:auto' }}
+        {%- else -%}
+          <span class="am-header__mark-fallback">{{ shop.name | escape }}</span>
+        {%- endif -%}
+      </a>
+      {%- if menu != blank -%}
+        <nav class="am-header__nav" aria-label="Main">
+          <ul class="am-header__links" role="list">
+            {%- for link in menu.links -%}
+              <li>
+                {%- if link.links != blank -%}
+                  <details class="am-header__dropdown">
+                    <summary class="am-header__link{% if link.child_active or link.active %} is-active{% endif %}">
+                      {{ link.title | escape }} {% render 'am-icon', name: 'chevron-down' %}
+                    </summary>
+                    <ul class="am-header__submenu" role="list">
+                      <li><a href="{{ link.url }}" class="am-header__sublink">All {{ link.title | escape }}</a></li>
+                      {%- for child in link.links -%}
+                        <li><a href="{{ child.url }}" class="am-header__sublink"{% if child.current %} aria-current="page"{% endif %}>{{ child.title | escape }}</a></li>
+                      {%- endfor -%}
+                    </ul>
+                  </details>
+                {%- else -%}
+                  <a href="{{ link.url }}" class="am-header__link{% if link.active %} is-active{% endif %}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+                {%- endif -%}
+              </li>
+            {%- endfor -%}
+          </ul>
+        </nav>
+      {%- endif -%}
+    </div>
+
+    <div class="am-header__actions">
+      <a href="{{ routes.cart_url }}" class="am-header__link">Cart (<span data-am-cart-count>{{ cart.item_count }}</span>)</a>
+      {%- if section.settings.cta_label != blank -%}
+        <a href="{{ cta_link }}" class="am-btn am-btn--primary">{{ section.settings.cta_label | escape }}</a>
+      {%- endif -%}
+    </div>
+  </div>
+
+  {%- comment -%} Mobile {%- endcomment -%}
+  <div class="am-header__mobile">
+    <button type="button" class="am-header__icon-btn" aria-controls="AmMobileMenu" aria-expanded="false" data-am-menu-open>
+      <span class="visually-hidden">Open menu</span>
+      {% render 'am-icon', name: 'menu' %}
+    </button>
+    <a href="{{ routes.root_url }}" class="am-header__mark am-header__mark--mobile" aria-label="{{ shop.name | escape }} home">
+      {%- if section.settings.logo != blank -%}
+        {{ section.settings.logo | image_url: width: 200 | image_tag: width: 64, height: nil, loading: 'eager', alt: shop.name, style: 'height:auto' }}
+      {%- else -%}
+        <span class="am-header__mark-fallback">{{ shop.name | escape }}</span>
+      {%- endif -%}
+    </a>
+    <a href="{{ routes.cart_url }}" class="am-header__icon-btn am-header__bag">
+      <span class="visually-hidden">Cart, {{ cart.item_count }} items</span>
+      {% render 'am-icon', name: 'bag' %}
+      {%- if cart.item_count > 0 -%}<span class="am-header__bag-count" data-am-cart-count>{{ cart.item_count }}</span>{%- endif -%}
+    </a>
+  </div>
+</header>
+
+{%- comment -%} Mobile full-screen menu {%- endcomment -%}
+<div class="am-menu" id="AmMobileMenu" hidden data-am-menu>
+  <div class="am-header__mobile am-menu__bar">
+    <button type="button" class="am-header__icon-btn" data-am-menu-close>
+      <span class="visually-hidden">Close menu</span>
+      {% render 'am-icon', name: 'close' %}
+    </button>
+    <a href="{{ routes.root_url }}" class="am-header__mark am-header__mark--mobile" aria-label="{{ shop.name | escape }} home">
+      {%- if section.settings.logo != blank -%}
+        {{ section.settings.logo | image_url: width: 200 | image_tag: width: 64, height: nil, alt: shop.name, style: 'height:auto' }}
+      {%- else -%}
+        <span class="am-header__mark-fallback">{{ shop.name | escape }}</span>
+      {%- endif -%}
+    </a>
+    <a href="{{ routes.cart_url }}" class="am-header__icon-btn">
+      <span class="visually-hidden">Cart</span>
+      {% render 'am-icon', name: 'bag' %}
+    </a>
+  </div>
+  <nav class="am-menu__links" aria-label="Main">
+    {%- for link in menu.links -%}
+      <a href="{{ link.url }}" class="am-menu__link">
+        <span>{{ link.title | escape }}</span>
+        <span class="am-menu__arrow" aria-hidden="true">→</span>
+      </a>
+    {%- endfor -%}
+  </nav>
+  <div class="am-menu__footer">
+    {%- if section.settings.menu_button_label != blank -%}
+      <a href="{{ section.settings.menu_button_link | default: routes.all_products_collection_url }}" class="am-btn am-btn--primary am-btn--block">{{ section.settings.menu_button_label | escape }}</a>
+    {%- endif -%}
+    <div class="am-pill-row am-menu__socials">
+      {%- if settings.social_instagram_link != blank -%}
+        <a href="{{ settings.social_instagram_link }}" class="am-pill" target="_blank" rel="noopener">{% render 'am-icon', name: 'instagram' %}Instagram</a>
+      {%- endif -%}
+      {%- if settings.social_tiktok_link != blank -%}
+        <a href="{{ settings.social_tiktok_link }}" class="am-pill" target="_blank" rel="noopener">{% render 'am-icon', name: 'tiktok' %}TikTok</a>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{%- comment -%} Mobile sticky bottom bar {%- endcomment -%}
+{%- if section.blocks.size > 0 and section.settings.show_bottom_bar -%}
+  <nav class="am-tabbar" aria-label="Quick links">
+    {%- liquid
+      comment
+        The tab whose link best matches the current page gets the dark pill.
+      endcomment
+      assign best_id = ''
+      assign best_len = 0
+      for block in section.blocks
+        assign l = block.settings.link
+        if l != blank and l != '/' and request.path contains l
+          assign len = l | size
+          if len > best_len
+            assign best_len = len
+            assign best_id = block.id
+          endif
+        endif
+      endfor
+    -%}
+    {%- for block in section.blocks -%}
+      {%- liquid
+        assign is_current = false
+        if block.id == best_id
+          assign is_current = true
+        endif
+        assign highlight = is_current
+        if best_id == '' and block.settings.highlight
+          assign highlight = true
+        endif
+      -%}
+      <a href="{{ block.settings.link | default: '#' }}" class="am-tabbar__tab{% if highlight %} is-highlight{% endif %}" {{ block.shopify_attributes }}{% if is_current %} aria-current="page"{% endif %}>
+        {% render 'am-icon', name: block.settings.icon %}
+        <span>{{ block.settings.label | escape }}</span>
+      </a>
+    {%- endfor -%}
+  </nav>
+{%- endif -%}
+
+<script>
+  (function () {
+    var menu = document.querySelector('[data-am-menu]');
+    var openBtn = document.querySelector('[data-am-menu-open]');
+    var closeBtn = document.querySelector('[data-am-menu-close]');
+    if (!menu || !openBtn || !closeBtn) return;
+    function setOpen(open) {
+      menu.hidden = !open;
+      openBtn.setAttribute('aria-expanded', open);
+      document.documentElement.classList.toggle('am-menu-open', open);
+      (open ? closeBtn : openBtn).focus();
+    }
+    openBtn.addEventListener('click', function () { setOpen(true); });
+    closeBtn.addEventListener('click', function () { setOpen(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) setOpen(false); });
+    // Close desktop dropdowns when clicking elsewhere
+    document.addEventListener('click', function (e) {
+      document.querySelectorAll('.am-header__dropdown[open]').forEach(function (d) {
+        if (!d.contains(e.target)) d.removeAttribute('open');
+      });
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Artist Moose header",
+  "class": "am-header-section",
+  "settings": [
+    { "type": "image_picker", "id": "logo", "label": "Moose-moth logo", "info": "Upload the moth mark (PNG or SVG with a transparent background)." },
+    { "type": "range", "id": "logo_width", "label": "Desktop logo width", "min": 80, "max": 240, "step": 4, "unit": "px", "default": 164 },
+    { "type": "text", "id": "wordmark", "label": "Wordmark (desktop, left)", "default": "Artist Moose" },
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu", "info": "Give 'Gallery Archive' child links (your collections) to show a dropdown." },
+    { "type": "header", "content": "Button" },
+    { "type": "text", "id": "cta_label", "label": "Button label", "default": "Get Airplein" },
+    { "type": "url", "id": "cta_link", "label": "Button link" },
+    { "type": "header", "content": "Mobile menu" },
+    { "type": "text", "id": "menu_button_label", "label": "Menu button label", "default": "Shop Art & Kits" },
+    { "type": "url", "id": "menu_button_link", "label": "Menu button link" },
+    { "type": "paragraph", "content": "Instagram and TikTok links come from Theme settings > Social media." },
+    { "type": "header", "content": "Mobile bottom bar" },
+    { "type": "checkbox", "id": "show_bottom_bar", "label": "Show bottom bar on phones", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "tab",
+      "name": "Bottom bar tab",
+      "limit": 5,
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Shop" },
+        { "type": "url", "id": "link", "label": "Link" },
+        {
+          "type": "select", "id": "icon", "label": "Icon", "default": "bag",
+          "options": [
+            { "value": "bag", "label": "Bag" },
+            { "value": "grid", "label": "Grid" },
+            { "value": "phone", "label": "Phone" },
+            { "value": "mail", "label": "Mail" }
+          ]
+        },
+        { "type": "checkbox", "id": "highlight", "label": "Highlight when no tab matches the current page", "default": false }
+      ]
+    }
+  ]
+}
+{% endschema %}

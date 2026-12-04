@@ -1,0 +1,87 @@
+{%- comment -%}
+  Figma "App promo" (airplein panel). Uses the Airplein Design System look: Nunito, light blue panel,
+  App Store badge, two phone mockups and floating feature chips.
+{%- endcomment -%}
+<section class="am-section am-ap-section">
+  <div class="am-container am-ap">
+    <div class="am-ap__copy">
+      <p class="am-ap__wordmark">{{ section.settings.wordmark | escape }}</p>
+      <div class="am-ap__title-row">
+        {%- if section.settings.app_icon != blank -%}
+          {{ section.settings.app_icon | image_url: width: 240 | image_tag: width: 103, height: 103, loading: 'lazy', class: 'am-ap__icon', alt: '' }}
+        {%- endif -%}
+        <h2 class="am-ap__title">{{ section.settings.heading | escape }}</h2>
+      </div>
+      <div class="am-ap__text">{{ section.settings.text }}</div>
+      <div class="am-ap__ctas">
+        {%- if section.settings.app_store_link != blank -%}
+          <a href="{{ section.settings.app_store_link }}" class="am-ap__badge" target="_blank" rel="noopener">
+            {% render 'am-icon', name: 'apple' %}
+            <span><small>Download on the</small><strong>App Store</strong></span>
+          </a>
+        {%- endif -%}
+        {%- if section.settings.learn_more_label != blank -%}
+          <a href="{{ section.settings.learn_more_link | default: 'https://airplein.com' }}" class="am-btn am-btn--secondary am-ap__more" target="_blank" rel="noopener">{{ section.settings.learn_more_label | escape }}</a>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <div class="am-ap__visual-wrap">
+      <div class="am-ap__visual" aria-hidden="true">
+        <div class="am-ap__phone am-ap__phone--back">
+          {%- if section.settings.screen_image != blank -%}
+            {{ section.settings.screen_image | image_url: width: 500 | image_tag: loading: 'lazy', alt: '' }}
+          {%- endif -%}
+        </div>
+        <div class="am-ap__phone am-ap__phone--front">
+          {%- if section.settings.mascot_image != blank -%}
+            {{ section.settings.mascot_image | image_url: width: 320 | image_tag: loading: 'lazy', class: 'am-ap__mascot', alt: '' }}
+          {%- endif -%}
+          <span class="am-ap__phone-name">{{ section.settings.wordmark | escape }}</span>
+        </div>
+        {%- for block in section.blocks -%}
+          <span class="am-ap__chip am-ap__chip--{{ block.settings.color }}" {{ block.shopify_attributes }}>
+            {% render 'am-icon', name: block.settings.icon %}{{ block.settings.label | escape }}
+          </span>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "airplein app promo",
+  "settings": [
+    { "type": "text", "id": "wordmark", "label": "Wordmark", "default": "airplein" },
+    { "type": "image_picker", "id": "app_icon", "label": "App icon", "info": "Square app icon, about 300 × 300px." },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Get outside and make art a habit" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Airplein is the app my husband and I are building together to help artists draw and paint from life while creating a consistent creative habit they can be proud of.</p><p>Available for free for any medium, any skill level.</p>" },
+    { "type": "url", "id": "app_store_link", "label": "App Store link", "info": "Leave empty to hide the App Store badge until the app is live." },
+    { "type": "text", "id": "learn_more_label", "label": "Second button label", "default": "Learn More" },
+    { "type": "url", "id": "learn_more_link", "label": "Second button link" },
+    { "type": "header", "content": "Phone mockups" },
+    { "type": "image_picker", "id": "screen_image", "label": "Back phone screenshot", "info": "A portrait app screenshot (e.g. the map)." },
+    { "type": "image_picker", "id": "mascot_image", "label": "Front phone mascot", "info": "The flying borb, transparent PNG or SVG." }
+  ],
+  "blocks": [
+    { "type": "chip", "name": "Feature chip", "limit": 5, "settings": [
+      { "type": "text", "id": "label", "label": "Label", "default": "Streaks" },
+      { "type": "select", "id": "icon", "label": "Icon", "default": "fire", "options": [
+        { "value": "record", "label": "Record" }, { "value": "fire", "label": "Streak flame" }, { "value": "calendar", "label": "Calendar" },
+        { "value": "map", "label": "Map" }, { "value": "friends", "label": "Friends" }
+      ] },
+      { "type": "select", "id": "color", "label": "Color", "default": "blue", "options": [
+        { "value": "blue", "label": "Blue" }, { "value": "pink", "label": "Pink" }, { "value": "green", "label": "Green" }
+      ] }
+    ] }
+  ],
+  "presets": [ { "name": "airplein app promo", "blocks": [
+    { "type": "chip", "settings": { "label": "Record your sessions", "icon": "record", "color": "blue" } },
+    { "type": "chip", "settings": { "label": "Map your favorite spots", "icon": "map", "color": "pink" } },
+    { "type": "chip", "settings": { "label": "Streaks", "icon": "fire", "color": "blue" } },
+    { "type": "chip", "settings": { "label": "Weekly challenges", "icon": "calendar", "color": "green" } },
+    { "type": "chip", "settings": { "label": "Find friends to paint with", "icon": "friends", "color": "blue" } }
+  ] } ]
+}
+{% endschema %}

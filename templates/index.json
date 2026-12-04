@@ -1,75 +1,30 @@
 {
   "sections": {
-    "image_banner": {
-      "type": "image-banner",
+    "hero": { "type": "am-hero", "settings": {} },
+    "about": { "type": "am-image-text", "settings": { "link": "shopify://pages/about" } },
+    "collections": {
+      "type": "am-collection-cards",
       "blocks": {
-        "heading": {
-          "type": "heading",
-          "settings": {
-            "heading": "Browse our latest products",
-            "heading_size": "h0"
-          }
-        },
-        "button": {
-          "type": "buttons",
-          "settings": {
-            "button_label_1": "Shop all",
-            "button_link_1": "shopify://collections/all",
-            "button_style_secondary_1": true,
-            "button_label_2": "",
-            "button_link_2": "",
-            "button_style_secondary_2": false
-          }
-        }
+        "c1": { "type": "collection", "settings": { "title": "Wildflower Dreams" } },
+        "c2": { "type": "collection", "settings": { "title": "Plein Air in the South" } },
+        "c3": { "type": "collection", "settings": { "title": "The Mountains are Home" } }
       },
-      "block_order": [
-        "heading",
-        "button"
-      ],
-      "settings": {
-        "image_overlay_opacity": 40,
-        "image_height": "large",
-        "desktop_content_position": "bottom-center",
-        "show_text_box": false,
-        "image_behavior": "none",
-        "desktop_content_alignment": "center",
-        "color_scheme": "scheme-3",
-        "mobile_content_alignment": "center",
-        "stack_images_on_mobile": false,
-        "show_text_below": false
-      }
+      "block_order": ["c1", "c2", "c3"],
+      "settings": {}
     },
-    "featured_collection": {
-      "type": "featured-collection",
-      "settings": {
-        "title": "Featured products",
-        "heading_size": "h2",
-        "description": "",
-        "show_description": false,
-        "description_style": "body",
-        "collection": "all",
-        "products_to_show": 8,
-        "columns_desktop": 4,
-        "color_scheme": "scheme-1",
-        "full_width": false,
-        "show_view_all": true,
-        "view_all_style": "solid",
-        "enable_desktop_slider": false,
-        "swipe_on_mobile": false,
-        "image_ratio": "adapt",
-        "image_shape": "default",
-        "show_secondary_image": true,
-        "show_vendor": false,
-        "show_rating": false,
-        "quick_add": "none",
-        "columns_mobile": "2",
-        "padding_top": 44,
-        "padding_bottom": 36
-      }
-    }
+    "airplein": {
+      "type": "am-airplein",
+      "blocks": {
+        "chip1": { "type": "chip", "settings": { "label": "Record your sessions", "icon": "record", "color": "blue" } },
+        "chip2": { "type": "chip", "settings": { "label": "Map your favorite spots", "icon": "map", "color": "pink" } },
+        "chip3": { "type": "chip", "settings": { "label": "Streaks", "icon": "fire", "color": "blue" } },
+        "chip4": { "type": "chip", "settings": { "label": "Weekly challenges", "icon": "calendar", "color": "green" } },
+        "chip5": { "type": "chip", "settings": { "label": "Find friends to paint with", "icon": "friends", "color": "blue" } }
+      },
+      "block_order": ["chip1", "chip2", "chip3", "chip4", "chip5"],
+      "settings": { "learn_more_link": "https://airplein.com" }
+    },
+    "shop": { "type": "am-product-grid", "settings": { "collection": "all", "limit": 4 } }
   },
-  "order": [
-    "image_banner",
-    "featured_collection"
-  ]
+  "order": ["hero", "about", "collections", "airplein", "shop"]
 }

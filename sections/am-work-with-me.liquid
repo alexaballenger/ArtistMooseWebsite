@@ -1,0 +1,56 @@
+{%- comment -%} Figma "Work with me": blush panel, intro + inquiry form (Shopify contact form). {%- endcomment -%}
+<div class="am-section am-section--tight">
+  <div class="am-container am-panel am-panel--{{ section.settings.panel_color }} am-wwm">
+    <div class="am-wwm__intro">
+      {%- if section.settings.eyebrow != blank -%}<p class="am-eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+      <h2 class="am-h2">{{ section.settings.heading | escape }}</h2>
+      <div class="am-body">{{ section.settings.text }}</div>
+      <div class="am-wwm__contact">
+        {%- if section.settings.email != blank -%}
+          <a class="am-pill" href="mailto:{{ section.settings.email }}">{% render 'am-icon', name: 'email' %}{{ section.settings.email | escape }}</a>
+        {%- endif -%}
+        {%- if section.settings.instagram_handle != blank -%}
+          <a class="am-pill" href="{{ settings.social_instagram_link | default: '#' }}" target="_blank" rel="noopener">{% render 'am-icon', name: 'instagram' %}{{ section.settings.instagram_handle | escape }}</a>
+        {%- endif -%}
+      </div>
+    </div>
+
+    {%- form 'contact', id: 'AmInquiryForm', class: 'am-wwm__form' -%}
+      {%- if form.posted_successfully? -%}
+        <p class="am-form-note am-form-note--success" role="status">{{ section.settings.success_message | escape }}</p>
+      {%- elsif form.errors -%}
+        <p class="am-form-note am-form-note--error" role="alert">{{ form.errors | default_errors }}</p>
+      {%- endif -%}
+      <input type="hidden" name="contact[source]" value="Work with me">
+      <div class="am-wwm__row">
+        <label class="visually-hidden" for="AmInquiryName">Name</label>
+        <input class="am-input" id="AmInquiryName" type="text" name="contact[name]" placeholder="Name" autocomplete="name" value="{{ form.name }}">
+        <label class="visually-hidden" for="AmInquiryEmail">Email</label>
+        <input class="am-input" id="AmInquiryEmail" type="email" name="contact[email]" placeholder="Email" autocomplete="email" required value="{{ form.email }}">
+      </div>
+      <label class="visually-hidden" for="AmInquiryBody">Message</label>
+      <textarea class="am-textarea" id="AmInquiryBody" name="contact[body]" placeholder="{{ section.settings.message_placeholder | escape }}" required>{{ form.body }}</textarea>
+      <div class="am-wwm__submit">
+        <button type="submit" class="am-btn am-btn--primary">{{ section.settings.button_label | escape }}</button>
+      </div>
+    {%- endform -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Work with me",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Commissions · Galleries · Brand partnerships" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Work with me" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Whether you are a gallery looking for fresh talent, a brand seeking a creative partnership, or a collector interested in commissioning a piece, I’d love to hear from you!</p>" },
+    { "type": "text", "id": "email", "label": "Email", "default": "hello@artistmoose.com" },
+    { "type": "text", "id": "instagram_handle", "label": "Instagram handle", "default": "@artistmoose", "info": "Links to the Instagram URL in Theme settings > Social media." },
+    { "type": "text", "id": "message_placeholder", "label": "Message placeholder", "default": "Tell me about your project or inquiry" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Send Inquiry" },
+    { "type": "text", "id": "success_message", "label": "Thank-you message", "default": "Thank you! I’ll get back to you soon." },
+    { "type": "select", "id": "panel_color", "label": "Panel color", "default": "blush", "options": [ { "value": "blush", "label": "Blush" }, { "value": "sage", "label": "Sage" } ] }
+  ],
+  "presets": [ { "name": "Work with me (inquiry form)" } ]
+}
+{% endschema %}

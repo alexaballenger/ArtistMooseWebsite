@@ -2,53 +2,26 @@
   "name": "t:sections.header.name",
   "type": "header",
   "sections": {
-    "announcement-bar": {
-      "type": "announcement-bar",
-      "settings": {
-        "color_scheme": "scheme-1",
-        "show_line_separator": true,
-        "show_social": false,
-        "auto_rotate": false,
-        "change_slides_speed": 5,
-        "enable_country_selector": false,
-        "enable_language_selector": false
-      },
+    "am_header": {
+      "type": "am-header",
       "blocks": {
-        "announcement-bar-0": {
-          "type": "announcement",
-          "settings": {
-            "text": "Welcome to our store",
-            "text_alignment": "center",
-            "color_scheme": "scheme-1",
-            "link": ""
-          }
-        }
+        "tab_shop": { "type": "tab", "settings": { "label": "Shop", "link": "shopify://collections/all", "icon": "bag", "highlight": true } },
+        "tab_collections": { "type": "tab", "settings": { "label": "Collections", "link": "shopify://collections", "icon": "grid", "highlight": false } },
+        "tab_airplein": { "type": "tab", "settings": { "label": "airplein", "link": "https://airplein.com", "icon": "phone", "highlight": false } },
+        "tab_connect": { "type": "tab", "settings": { "label": "Connect", "link": "shopify://pages/connect", "icon": "mail", "highlight": false } }
       },
-      "block_order": [
-        "announcement-bar-0"
-      ]
-    },
-    "header": {
-      "type": "header",
+      "block_order": ["tab_shop", "tab_collections", "tab_airplein", "tab_connect"],
       "settings": {
-        "color_scheme": "scheme-1",
-        "menu_color_scheme": "scheme-1",
-        "logo_position": "middle-left",
+        "logo_width": 164,
+        "wordmark": "Artist Moose",
         "menu": "main-menu",
-        "menu_type_desktop": "dropdown",
-        "sticky_header_type": "on-scroll-up",
-        "show_line_separator": true,
-        "enable_country_selector": true,
-        "enable_language_selector": true,
-        "mobile_logo_position": "center",
-        "margin_bottom": 0,
-        "padding_top": 20,
-        "padding_bottom": 20
+        "cta_label": "Get Airplein",
+        "cta_link": "https://airplein.com",
+        "menu_button_label": "Shop Art & Kits",
+        "menu_button_link": "shopify://collections/all",
+        "show_bottom_bar": true
       }
     }
   },
-  "order": [
-    "announcement-bar",
-    "header"
-  ]
+  "order": ["am_header"]
 }
