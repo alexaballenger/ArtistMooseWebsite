@@ -28,16 +28,21 @@
 
     <div class="am-ap__visual-wrap">
       <div class="am-ap__visual" aria-hidden="true">
-        <div class="am-ap__phone am-ap__phone--back">
+        {%- comment -%}
+          Each phone image is a complete mockup (screenshot already inside a phone frame), shown as-is.
+          The CSS phone frame only appears as a placeholder while no image is chosen.
+        {%- endcomment -%}
+        <div class="am-ap__phone am-ap__phone--back{% if section.settings.screen_image == blank %} is-empty{% endif %}">
           {%- if section.settings.screen_image != blank -%}
-            {{ section.settings.screen_image | image_url: width: 500 | image_tag: loading: 'lazy', alt: '' }}
+            {{ section.settings.screen_image | image_url: width: 660 | image_tag: loading: 'lazy', alt: '', sizes: '220px' }}
           {%- endif -%}
         </div>
-        <div class="am-ap__phone am-ap__phone--front">
+        <div class="am-ap__phone am-ap__phone--front{% if section.settings.mascot_image == blank %} is-empty{% endif %}">
           {%- if section.settings.mascot_image != blank -%}
-            {{ section.settings.mascot_image | image_url: width: 320 | image_tag: loading: 'lazy', class: 'am-ap__mascot', alt: '' }}
+            {{ section.settings.mascot_image | image_url: width: 740 | image_tag: loading: 'lazy', alt: '', sizes: '244px' }}
+          {%- else -%}
+            <span class="am-ap__phone-name">{{ section.settings.wordmark | escape }}</span>
           {%- endif -%}
-          <span class="am-ap__phone-name">{{ section.settings.wordmark | escape }}</span>
         </div>
         {%- for block in section.blocks -%}
           <span class="am-ap__chip am-ap__chip--{{ block.settings.color }}" {{ block.shopify_attributes }}>
@@ -61,8 +66,8 @@
     { "type": "text", "id": "learn_more_label", "label": "Second button label", "default": "Learn More" },
     { "type": "url", "id": "learn_more_link", "label": "Second button link" },
     { "type": "header", "content": "Phone mockups" },
-    { "type": "image_picker", "id": "screen_image", "label": "Back phone screenshot", "info": "A portrait app screenshot (e.g. the map)." },
-    { "type": "image_picker", "id": "mascot_image", "label": "Front phone mascot", "info": "The flying borb, transparent PNG or SVG." }
+    { "type": "image_picker", "id": "screen_image", "label": "Back phone image", "info": "A full phone mockup (screenshot already inside a phone frame), portrait, transparent PNG. Shown as-is." },
+    { "type": "image_picker", "id": "mascot_image", "label": "Front phone image", "info": "A full phone mockup, portrait, transparent PNG. Shown as-is." }
   ],
   "blocks": [
     { "type": "chip", "name": "Feature chip", "limit": 5, "settings": [
