@@ -1,8 +1,23 @@
 {
   "sections": {
     "intro": { "type": "am-gallery-intro", "settings": { "menu": "gallery" } },
-    "statement": { "type": "am-collection-statement", "settings": { "eyebrow": "Studio Archive", "details": "2016 – 2026" } },
-    "grid": { "type": "am-artwork-grid", "settings": { "layout": "square", "show_commission_card": false } }
+    "statement": { "type": "am-collection-statement", "settings": {} },
+    "grid": { "type": "am-artwork-grid", "settings": { "layout": "square", "show_commission_card": false } },
+    "closing": {
+      "type": "am-statement-center",
+      "settings": {
+        "eyebrow": "Keep creating",
+        "heading": "Every artist\u2019s archive starts with one painting",
+        "text": "<p>See where this journey has led in the newest collection, commission a piece of your own, or start building your own creative record with airplein.</p>",
+        "background": "alt"
+      },
+      "blocks": {
+        "b1": { "type": "button", "settings": { "label": "See Wildflower Dreams", "link": "shopify://collections/wildflower-dreams", "style": "primary" } },
+        "b2": { "type": "button", "settings": { "label": "Start a Commission", "link": "shopify://pages/connect", "style": "secondary" } },
+        "b3": { "type": "button", "settings": { "label": "Get airplein", "link": "https://airplein.com", "style": "secondary" } }
+      },
+      "block_order": ["b1", "b2", "b3"]
+    }
   },
-  "order": ["intro", "statement", "grid"]
+  "order": ["intro", "statement", "grid", "closing"]
 }

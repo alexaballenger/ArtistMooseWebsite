@@ -429,6 +429,7 @@ a.am-eyebrow:hover { text-decoration: underline; text-underline-offset: 4px; }
 .am-center__mark { width: 120px; height: auto; }
 .am-center__quote { max-width: 832px; }
 .am-center__text { max-width: 640px; }
+.am-center__ctas { justify-content: center; gap: 12px; }
 .am-story__head { margin-bottom: 48px; max-width: 760px; }
 .am-story__cols { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; }
 .am-story__cols p { margin: 0 0 20px; }
