@@ -1,9 +1,27 @@
 {
   "sections": {
-    "intro": { "type": "am-gallery-intro", "settings": { "menu": "gallery" } },
-    "statement": { "type": "am-collection-statement", "settings": {} },
-    "grid": { "type": "am-artwork-grid", "settings": { "layout": "natural", "show_commission_card": true, "cc_link": "shopify://pages/connect" } }
+    "intro": {
+      "type": "am-gallery-intro",
+      "settings": {
+        "menu": "gallery"
+      }
+    },
+    "statement": {
+      "type": "am-collection-statement",
+      "settings": {}
+    },
+    "grid": {
+      "type": "am-artwork-grid",
+      "settings": {
+        "layout": "natural",
+        "show_commission_card": true,
+        "cc_link": "shopify://pages/connect"
+      }
+    }
   },
-  "order": ["intro", "statement", "grid"]
+  "order": [
+    "intro",
+    "statement",
+    "grid"
+  ]
 }
-
