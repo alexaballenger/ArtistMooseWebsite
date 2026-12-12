@@ -1,8 +1,21 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "intro": {
       "type": "am-page-intro",
-      "settings": { "heading": "Connect", "tagline": "Commissions, galleries, or just say hello.", "show_content": false }
+      "settings": {
+        "heading": "Connect",
+        "tagline": "Commissions, inquiries, or just say hello.",
+        "show_content": false
+      }
     },
     "contact": {
       "type": "am-contact",
@@ -11,6 +24,7 @@
         "text": "Whether you’re dreaming up a commission, stocking a gallery or showroom, or just want to talk about painting outside, I’d love to hear from you.",
         "message_placeholder": "Tell me about your project or inquiry",
         "button_label": "Send",
+        "success_message": "Thank you! I’ll get back to you soon.",
         "direct_label": "Prefer email or Instagram? Reach me directly:",
         "email": "hello@artistmoose.com",
         "instagram_handle": "@artistmoose",
@@ -18,5 +32,8 @@
       }
     }
   },
-  "order": ["intro", "contact"]
+  "order": [
+    "intro",
+    "contact"
+  ]
 }
