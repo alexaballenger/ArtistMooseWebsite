@@ -1,8 +1,24 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "intro": {
       "type": "am-gallery-intro",
-      "settings": { "heading": "Gallery", "tagline": "Painting landscapes as they feel, not just as they are", "show_breadcrumb": false }
+      "settings": {
+        "heading": "Gallery",
+        "tagline": "Painting landscapes as they feel, not just as they are",
+        "show_breadcrumb": false,
+        "breadcrumb_label": "Gallery",
+        "breadcrumb_link": "",
+        "menu": ""
+      }
     },
     "collections": {
       "type": "am-gallery-hub",
@@ -31,7 +47,11 @@
             "button_label": "View the collection",
             "media": "mosaic",
             "image_side": "right",
-            "image_shape": "landscape"
+            "image_shape": "landscape",
+            "image_1": "shopify://shop_images/AGB_7924.jpg",
+            "image_2": "shopify://shop_images/AGB_7979.jpg",
+            "image_3": "shopify://shop_images/AGB_7978.jpg",
+            "image_4": "shopify://shop_images/AGB_7965.jpg"
           }
         },
         "past": {
@@ -44,11 +64,16 @@
             "button_label": "View the collection",
             "media": "image",
             "image_side": "left",
-            "image_shape": "square"
+            "image_shape": "square",
+            "image": "shopify://shop_images/AGB_6440.jpg"
           }
         }
       },
-      "block_order": ["wd", "pleinair", "past"],
+      "block_order": [
+        "wd",
+        "pleinair",
+        "past"
+      ],
       "settings": {}
     },
     "cards": {
@@ -77,8 +102,13 @@
           }
         }
       },
-      "block_order": ["commission", "trade"],
-      "settings": { "show_desktop": false }
+      "block_order": [
+        "commission",
+        "trade"
+      ],
+      "settings": {
+        "show_desktop": false
+      }
     },
     "airplein": {
       "type": "am-airplein-band",
@@ -86,9 +116,15 @@
         "app_icon": "shopify://shop_images/Web_Icon_Assets_App_Icon_4f213917-5fe4-4cbc-af7e-9aa9f4bd12b6.svg",
         "heading": "Build your creative habit",
         "text": "airplein is the free iPhone app Sam and I are building to help you get outside and paint, draw or sketch more often. Any medium, any skill level.",
+        "app_store_link": "",
         "learn_more_link": "https://airplein.com"
       }
     }
   },
-  "order": ["intro", "collections", "cards", "airplein"]
+  "order": [
+    "intro",
+    "collections",
+    "cards",
+    "airplein"
+  ]
 }
