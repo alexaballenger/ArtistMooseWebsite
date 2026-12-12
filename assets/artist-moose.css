@@ -263,9 +263,12 @@ a.am-eyebrow:hover { text-decoration: underline; text-underline-offset: 4px; }
 }
 
 /* ---------- Collection cards ---------- */
-.am-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+.am-cards { display: grid; grid-template-columns: repeat(var(--am-cards-cols, 3), minmax(0, 1fr)); gap: 40px; }
 .am-ccard { display: flex; flex-direction: column; gap: 16px; text-decoration: none; color: inherit; }
 .am-ccard__media { aspect-ratio: 373 / 499; }
+/* Fewer than 3 collections: cards stretch across the row, so switch to a landscape crop */
+.am-cards--n2 .am-ccard__media { aspect-ratio: 4 / 3; }
+.am-cards--n1 .am-ccard__media { aspect-ratio: 16 / 9; }
 .am-ccard:hover img { transform: scale(1.02); }
 .am-ccard img { transition: transform .4s ease; }
 @media (max-width: 749px) {

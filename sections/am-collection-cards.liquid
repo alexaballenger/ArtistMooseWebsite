@@ -10,7 +10,12 @@
         <a href="{{ section.settings.link | default: routes.collections_url }}" class="am-eyebrow">{{ section.settings.link_label | escape }} →</a>
       {%- endif -%}
     </div>
-    <div class="am-cards am-cards--scroll">
+    {%- liquid
+      assign cols = section.blocks.size | at_most: 3 | at_least: 1
+      assign vw = 90 | divided_by: cols
+      assign img_sizes = '(min-width: 990px) ' | append: vw | append: 'vw, 76vw'
+    -%}
+    <div class="am-cards am-cards--scroll am-cards--n{{ cols }}" style="--am-cards-cols: {{ cols }};">
       {%- for block in section.blocks -%}
         {%- liquid
           assign c = block.settings.collection
@@ -21,7 +26,7 @@
         <a href="{{ url }}" class="am-ccard" {{ block.shopify_attributes }}>
           <div class="am-ccard__media am-media">
             {%- if img != blank -%}
-              {{ img | image_url: width: 1000 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 30vw, 70vw', widths: '400, 600, 800, 1000', alt: title }}
+              {{ img | image_url: width: 1400 | image_tag: loading: 'lazy', sizes: img_sizes, widths: '400, 600, 800, 1000, 1400', alt: title }}
             {%- else -%}
               {{ 'collection-1' | placeholder_svg_tag: 'placeholder-svg' }}
             {%- endif -%}
