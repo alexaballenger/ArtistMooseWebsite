@@ -619,3 +619,29 @@ a.am-eyebrow:hover { text-decoration: underline; text-underline-offset: 4px; }
 #product-grid .card-information { margin-top: 6px; }
 #product-grid .card-information > * + * { margin-top: 0 !important; }
 #product-grid .grid__item, #product-grid .card-wrapper { height: 100%; }
+
+/* ---------- Connect: contact form + photo (Figma "Connect") ---------- */
+.am-contact {
+  display: flex; gap: 80px; align-items: flex-start;
+  max-width: calc(var(--am-max) - 240px); margin: 0 auto; padding: 64px var(--am-gutter); box-sizing: content-box;
+}
+.am-contact__form-col { flex: 0 1 653px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+.am-contact__copy { font-size: 17px; line-height: 1.6; color: var(--am-ink); margin: 0 0 4px; }
+.am-contact__form { display: flex; flex-direction: column; gap: 16px; }
+.am-contact__row { display: flex; gap: 16px; }
+.am-contact__row .am-input { flex: 1 1 0; min-width: 0; }
+.am-contact__submit { display: flex; justify-content: flex-end; }
+.am-contact__direct-label { color: var(--am-ink); }
+.am-contact__direct { display: flex; flex-wrap: wrap; gap: 10px; }
+.am-contact__media { flex: 1 1 0; aspect-ratio: 467 / 581; min-width: 0; }
+@media (max-width: 989px) {
+  .am-contact { gap: 48px; }
+}
+@media (max-width: 749px) {
+  .am-contact { flex-direction: column; align-items: stretch; gap: 32px; padding-top: 8px; }
+  .am-contact__form-col { flex: none; }
+  .am-contact__submit .am-btn { width: 100%; }
+  .am-contact__direct { flex-direction: column; gap: 12px; }
+  .am-contact__direct .am-pill { width: 100%; box-sizing: border-box; }
+  .am-contact__media { flex: none; width: 100%; aspect-ratio: 350 / 341; }
+}
