@@ -611,7 +611,7 @@ a.am-eyebrow:hover { text-decoration: underline; text-underline-offset: 4px; }
 #product-grid .card__media .media { background: #f1ece3; }
 #product-grid .card__media .media img { object-fit: contain; padding: 8%; box-sizing: border-box; }
 /* Title then price right under it (Free People style); long titles wrap to at most two lines */
-#product-grid .card__information { padding: 14px 0 0; }
+#product-grid .card__information { padding: 14px 0 28px; }
 #product-grid .card__heading {
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.4;
 }
