@@ -16,6 +16,7 @@
     <a href="{{ routes.root_url }}" class="am-header__wordmark">{{ section.settings.wordmark | default: shop.name | escape }}</a>
 
     <div class="am-header__center">
+<div class="am-header__mark-wrap"><div class="am-header__mark-inner">
       <a href="{{ routes.root_url }}" class="am-header__mark" aria-label="{{ shop.name | escape }} home">
         {%- if section.settings.logo != blank -%}
           {{ section.settings.logo | image_url: width: 400 | image_tag: width: section.settings.logo_width, height: nil, loading: 'eager', alt: shop.name, style: 'height:auto' }}
@@ -23,6 +24,7 @@
           <span class="am-header__mark-fallback">{{ shop.name | escape }}</span>
         {%- endif -%}
       </a>
+      </div></div>
       {%- if menu != blank -%}
         <nav class="am-header__nav" aria-label="Main">
           <ul class="am-header__links" role="list">
@@ -180,6 +182,43 @@
 {%- endif -%}
 
 <script>
+  (function () {
+    // Compact header: scrolling down fades the moth logo up and out so the desktop header becomes
+    // one line (wordmark, menu, cart); any scroll back up brings it back.
+    var section = document.querySelector('.am-header-section');
+    var header = document.querySelector('[data-am-header]');
+    if (!section || !header) return;
+    var lastY = window.scrollY, compact = false, ticking = false, clearT;
+    var START = 140, NUDGE = 8;
+    function setCompact(on) {
+      if (on === compact) return;
+      if (on && document.querySelector('.am-header__dropdown[open]')) return;
+      compact = on;
+      clearTimeout(clearT);
+      if (on) {
+        // Keep the page from jumping: the sticky section keeps its full height while the header inside shrinks.
+        section.style.height = section.offsetHeight + 'px';
+        header.classList.add('is-compact');
+      } else {
+        header.classList.remove('is-compact');
+        clearT = setTimeout(function () { if (!compact) section.style.height = ''; }, 450);
+      }
+    }
+    function update() {
+      ticking = false;
+      var y = Math.max(window.scrollY, 0);
+      if (document.documentElement.classList.contains('am-menu-open')) { lastY = y; return; }
+      if (y < START) setCompact(false);
+      else if (y - lastY > NUDGE) setCompact(true);
+      else if (lastY - y > NUDGE) setCompact(false);
+      if (Math.abs(y - lastY) > NUDGE || y < START) lastY = y;
+    }
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+    }, { passive: true });
+    window.addEventListener('resize', function () { if (!compact) section.style.height = ''; });
+  })();
+
   (function () {
     var menu = document.querySelector('[data-am-menu]');
     var openBtn = document.querySelector('[data-am-menu-open]');
