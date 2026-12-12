@@ -605,3 +605,14 @@ a.am-eyebrow:hover { text-decoration: underline; text-underline-offset: 4px; }
 @media (min-width: 750px) {
   .am-ctac-section--mobile-only { display: none; }
 }
+
+/* ---------- Shop grid: every card the same size so titles and prices line up ---------- */
+/* Square frames (collection template image_ratio: square); show the whole painting on a soft mat instead of cropping it */
+#product-grid .card__media .media { background: #f1ece3; }
+#product-grid .card__media .media img { object-fit: contain; padding: 8%; box-sizing: border-box; }
+/* Titles take two lines, so prices sit on one row */
+#product-grid .card__heading {
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  line-height: 1.4; min-height: 2.8em;
+}
+#product-grid .grid__item, #product-grid .card-wrapper { height: 100%; }
