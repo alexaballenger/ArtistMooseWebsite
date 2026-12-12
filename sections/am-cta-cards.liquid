@@ -1,0 +1,38 @@
+{%- comment -%} Figma "Commissions & trade" (Gallery Hub, mobile): tinted cards with eyebrow, title, text, button. {%- endcomment -%}
+<section class="am-section am-section--tight am-ctac-section{% unless section.settings.show_desktop %} am-ctac-section--mobile-only{% endunless %}">
+  <div class="am-container am-ctac">
+    {%- for block in section.blocks -%}
+      <div class="am-ctac__card" {{ block.shopify_attributes }}>
+        {%- if block.settings.eyebrow != blank -%}<p class="am-eyebrow">{{ block.settings.eyebrow | escape }}</p>{%- endif -%}
+        <h2 class="am-h3 am-ctac__title">{{ block.settings.title | escape }}</h2>
+        {%- if block.settings.text != blank -%}<p class="am-small am-ctac__text">{{ block.settings.text | escape }}</p>{%- endif -%}
+        {%- if block.settings.button_label != blank -%}
+          <a href="{{ block.settings.link | default: '#' }}" class="am-btn am-btn--{{ block.settings.style }} am-btn--block">{{ block.settings.button_label | escape }}</a>
+        {%- endif -%}
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Call-to-action cards",
+  "settings": [
+    { "type": "checkbox", "id": "show_desktop", "label": "Show on desktop", "default": true, "info": "Off shows these cards on phones only." }
+  ],
+  "blocks": [
+    { "type": "card", "name": "Card", "limit": 3, "settings": [
+      { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+      { "type": "text", "id": "title", "label": "Title", "default": "Commission a painting" },
+      { "type": "textarea", "id": "text", "label": "Text" },
+      { "type": "text", "id": "button_label", "label": "Button label", "default": "Start a commission" },
+      { "type": "url", "id": "link", "label": "Button link" },
+      { "type": "select", "id": "style", "label": "Button style", "default": "primary", "options": [
+        { "value": "primary", "label": "Filled" },
+        { "value": "secondary", "label": "Outline" }
+      ] }
+    ] }
+  ],
+  "presets": [ { "name": "Call-to-action cards", "blocks": [ { "type": "card" }, { "type": "card" } ] } ]
+}
+{% endschema %}

@@ -1,5 +1,15 @@
-{%- comment -%} Figma "Gallery intro": big title, italic tagline, collection chips, divider. {%- endcomment -%}
+{%- comment -%}
+  Figma "Gallery intro": optional "Gallery / Collection" breadcrumb (collection pages),
+  big title, italic tagline, optional collection chips, divider.
+{%- endcomment -%}
 <section class="am-gintro">
+  {%- if section.settings.show_breadcrumb and collection != blank -%}
+    <nav class="am-small am-crumbs" aria-label="Breadcrumb">
+      <a href="{{ section.settings.breadcrumb_link | default: '/pages/gallery' }}">{{ section.settings.breadcrumb_label | default: 'Gallery' | escape }}</a>
+      <span class="am-crumbs__sep" aria-hidden="true">/</span>
+      <span aria-current="page">{{ collection.title | escape }}</span>
+    </nav>
+  {%- endif -%}
   <h1 class="am-display">{{ section.settings.heading | escape }}</h1>
   {%- if section.settings.tagline != blank -%}<p class="am-quote am-gintro__tagline">{{ section.settings.tagline | escape }}</p>{%- endif -%}
   {%- assign menu = section.settings.menu -%}
@@ -19,7 +29,12 @@
   "settings": [
     { "type": "text", "id": "heading", "label": "Heading", "default": "Gallery" },
     { "type": "text", "id": "tagline", "label": "Tagline", "default": "Painting landscapes as they feel, not just as they are" },
-    { "type": "link_list", "id": "menu", "label": "Collection chips menu", "info": "Create a menu called 'Gallery' in Online Store > Navigation with a link to each collection." }
+    { "type": "header", "content": "Breadcrumb" },
+    { "type": "checkbox", "id": "show_breadcrumb", "label": "Show breadcrumb on collection pages", "default": true, "info": "Shows “Gallery / Collection name” above the heading." },
+    { "type": "text", "id": "breadcrumb_label", "label": "First crumb label", "default": "Gallery" },
+    { "type": "url", "id": "breadcrumb_link", "label": "First crumb link", "info": "Your Gallery page. Defaults to /pages/gallery." },
+    { "type": "header", "content": "Collection chips" },
+    { "type": "link_list", "id": "menu", "label": "Collection chips menu", "info": "Optional. Leave empty to hide the chips." }
   ],
   "presets": [ { "name": "Gallery intro" } ]
 }

@@ -3,7 +3,8 @@
     "intro": {
       "type": "am-gallery-intro",
       "settings": {
-        "menu": "gallery"
+        "show_breadcrumb": true,
+        "breadcrumb_label": "Gallery"
       }
     },
     "statement": {

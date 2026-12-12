@@ -36,15 +36,21 @@
 .am-header__dropdown > summary::-webkit-details-marker { display: none; }
 .am-header__dropdown[open] .am-icon--chevron { transform: rotate(180deg); }
 .am-header__submenu {
-  position: absolute; top: calc(100% + 12px); left: 50%; transform: translateX(-50%);
-  min-width: 220px; list-style: none; margin: 0; padding: 12px 0;
+  position: absolute; top: calc(100% + 16px); left: 50%; transform: translateX(-50%);
+  width: 232px; list-style: none; margin: 0; padding: 8px;
   background: var(--am-surface); border: 1px solid var(--am-line); border-radius: 8px;
-  box-shadow: 0 8px 24px rgba(0,0,0,.06); z-index: 5;
+  box-shadow: 0 10px 28px rgba(43,42,40,.08); z-index: 5;
 }
+/* invisible bridge so the menu stays open while the pointer crosses the gap */
+.am-header__submenu::before { content: ''; position: absolute; left: 0; right: 0; top: -17px; height: 17px; }
 .am-header__sublink {
-  display: block; padding: 8px 20px; font-size: 14px; line-height: 1.5; color: var(--am-ink); text-decoration: none; white-space: nowrap;
+  display: flex; flex-direction: column; gap: 6px; padding: 12px; border-radius: 4px;
+  font-size: 14px; line-height: 1.4; color: var(--am-ink); text-decoration: none;
 }
+.am-header__subyears { font-size: 12px; line-height: 1.2; color: var(--am-muted); }
 .am-header__sublink:hover, .am-header__sublink[aria-current] { background: var(--am-bg); }
+.am-header__suball { margin-top: 4px; padding-top: 4px; border-top: 1px solid var(--am-line); }
+.am-header__sublink--all { color: var(--am-accent); }
 .am-header__actions { display: flex; align-items: center; gap: 24px; justify-self: end; }
 
 /* Mobile header */
@@ -85,6 +91,12 @@ html.am-menu-open { overflow: hidden; }
   padding: 18px 0; border-bottom: 1px solid var(--am-line); text-decoration: none;
   font-family: var(--am-font-serif); font-size: 32px; line-height: 1.1; letter-spacing: -0.005em; color: var(--am-ink);
 }
+.am-menu__sub { list-style: none; margin: 0; padding: 12px 0 8px 20px; display: flex; flex-direction: column; }
+.am-menu__sublink {
+  display: block; padding: 6px 0; text-decoration: none;
+  font-family: var(--am-font-serif); font-size: 18px; line-height: 1.5; color: var(--am-ink);
+}
+.am-menu__sublink[aria-current] { text-decoration: underline; text-underline-offset: 4px; }
 .am-menu__arrow { font-family: var(--am-font-sans); font-size: 17px; line-height: 1.6; color: var(--am-muted); }
 .am-menu__footer { display: flex; flex-direction: column; gap: 16px; padding: 32px 20px 40px; }
 .am-menu__socials { justify-content: center; gap: 10px; }
