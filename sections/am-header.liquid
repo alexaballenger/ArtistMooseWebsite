@@ -34,10 +34,21 @@
                       {{ link.title | escape }} {% render 'am-icon', name: 'chevron-down' %}
                     </summary>
                     <ul class="am-header__submenu" role="list">
-                      <li><a href="{{ link.url }}" class="am-header__sublink">All {{ link.title | escape }}</a></li>
                       {%- for child in link.links -%}
-                        <li><a href="{{ child.url }}" class="am-header__sublink"{% if child.current %} aria-current="page"{% endif %}>{{ child.title | escape }}</a></li>
+                        {%- liquid
+                          assign sub = ''
+                          if child.type == 'collection_link'
+                            assign sub = child.object.metafields.custom.years.value
+                          endif
+                        -%}
+                        <li>
+                          <a href="{{ child.url }}" class="am-header__sublink"{% if child.current %} aria-current="page"{% endif %}>
+                            <span class="am-header__subtitle">{{ child.title | escape }}</span>
+                            {%- if sub != blank -%}<span class="am-header__subyears">{{ sub | escape }}</span>{%- endif -%}
+                          </a>
+                        </li>
                       {%- endfor -%}
+                      <li class="am-header__suball"><a href="{{ link.url }}" class="am-header__sublink am-header__sublink--all">{{ section.settings.dropdown_all_label | default: 'View all' | escape }} →</a></li>
                     </ul>
                   </details>
                 {%- else -%}
@@ -104,6 +115,14 @@
         <span>{{ link.title | escape }}</span>
         <span class="am-menu__arrow" aria-hidden="true">→</span>
       </a>
+      {%- if link.links != blank -%}
+        <ul class="am-menu__sub" role="list">
+          {%- for child in link.links -%}
+            <li><a href="{{ child.url }}" class="am-menu__sublink"{% if child.current %} aria-current="page"{% endif %}>{{ child.title | escape }}</a></li>
+          {%- endfor -%}
+          <li><a href="{{ link.url }}" class="am-menu__sublink">{{ section.settings.mobile_all_label | default: 'View all' | escape }}</a></li>
+        </ul>
+      {%- endif -%}
     {%- endfor -%}
   </nav>
   <div class="am-menu__footer">
@@ -175,6 +194,14 @@
     openBtn.addEventListener('click', function () { setOpen(true); });
     closeBtn.addEventListener('click', function () { setOpen(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) setOpen(false); });
+    // Desktop dropdowns open on hover too (pointer devices only)
+    if (window.matchMedia('(hover: hover)').matches) {
+      document.querySelectorAll('.am-header__dropdown').forEach(function (d) {
+        var t;
+        d.addEventListener('mouseenter', function () { clearTimeout(t); d.setAttribute('open', ''); });
+        d.addEventListener('mouseleave', function () { t = setTimeout(function () { d.removeAttribute('open'); }, 150); });
+      });
+    }
     // Close desktop dropdowns when clicking elsewhere
     document.addEventListener('click', function (e) {
       document.querySelectorAll('.am-header__dropdown[open]').forEach(function (d) {
@@ -192,7 +219,9 @@
     { "type": "image_picker", "id": "logo", "label": "Moose-moth logo", "info": "Upload the moth mark (PNG or SVG with a transparent background)." },
     { "type": "range", "id": "logo_width", "label": "Desktop logo width", "min": 80, "max": 240, "step": 4, "unit": "px", "default": 164 },
     { "type": "text", "id": "wordmark", "label": "Wordmark (desktop, left)", "default": "Artist Moose" },
-    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu", "info": "Give 'Gallery Archive' child links (your collections) to show a dropdown." },
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu", "info": "Give a menu item child links (your collections, newest first) to show a dropdown." },
+    { "type": "text", "id": "dropdown_all_label", "label": "Dropdown last link", "default": "View all collections", "info": "Goes to the parent menu item’s link (your Gallery page)." },
+    { "type": "text", "id": "mobile_all_label", "label": "Mobile menu last sub-link", "default": "All collections" },
     { "type": "header", "content": "Button" },
     { "type": "text", "id": "cta_label", "label": "Button label", "default": "Get Airplein" },
     { "type": "url", "id": "cta_link", "label": "Button link" },

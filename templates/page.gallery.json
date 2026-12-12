@@ -1,0 +1,94 @@
+{
+  "sections": {
+    "intro": {
+      "type": "am-gallery-intro",
+      "settings": { "heading": "Gallery", "tagline": "Painting landscapes as they feel, not just as they are", "show_breadcrumb": false }
+    },
+    "collections": {
+      "type": "am-gallery-hub",
+      "blocks": {
+        "wd": {
+          "type": "collection",
+          "settings": {
+            "collection": "wildflower-dreams",
+            "eyebrow": "2026",
+            "title": "Wildflower Dreams",
+            "text": "Painted through one of the hardest years of my life, these are the meadows that kept me going: thick, joyful oil paint and loose oil pastel studies of Colorado wildflowers in full bloom.",
+            "button_label": "View the collection",
+            "media": "image",
+            "image_side": "left",
+            "image_shape": "landscape",
+            "image": "shopify://shop_images/AGB_7422.jpg"
+          }
+        },
+        "pleinair": {
+          "type": "collection",
+          "settings": {
+            "collection": "spring-summer-fall-en-plein-air",
+            "eyebrow": "2026",
+            "title": "A Year in Plein Air",
+            "text": "From the first spring wildflowers to golden fall aspens, this collection features small paintings made outdoors while traveling across the US.",
+            "button_label": "View the collection",
+            "media": "mosaic",
+            "image_side": "right",
+            "image_shape": "landscape"
+          }
+        },
+        "past": {
+          "type": "collection",
+          "settings": {
+            "collection": "studio-archive",
+            "eyebrow": "2016 – 2026",
+            "title": "Paintings from the Past",
+            "text": "Nearly a decade of earlier work, from bold color experiments to starry mountain nights. The path that led to the paintings I make today.",
+            "button_label": "View the collection",
+            "media": "image",
+            "image_side": "left",
+            "image_shape": "square"
+          }
+        }
+      },
+      "block_order": ["wd", "pleinair", "past"],
+      "settings": {}
+    },
+    "cards": {
+      "type": "am-cta-cards",
+      "blocks": {
+        "commission": {
+          "type": "card",
+          "settings": {
+            "eyebrow": "Commissions",
+            "title": "Commission a painting",
+            "text": "A place you love, painted in my expressive, textured style. From small studies to large statement pieces.",
+            "button_label": "Start a commission",
+            "link": "shopify://pages/connect",
+            "style": "primary"
+          }
+        },
+        "trade": {
+          "type": "card",
+          "settings": {
+            "eyebrow": "Designers & furniture stores",
+            "title": "Original art for your spaces",
+            "text": "Styling a showroom, a staged room, or a client project? Ask about trade pricing and placing originals in your space.",
+            "button_label": "Trade inquiries",
+            "link": "shopify://pages/connect",
+            "style": "secondary"
+          }
+        }
+      },
+      "block_order": ["commission", "trade"],
+      "settings": { "show_desktop": false }
+    },
+    "airplein": {
+      "type": "am-airplein-band",
+      "settings": {
+        "app_icon": "shopify://shop_images/Web_Icon_Assets_App_Icon_4f213917-5fe4-4cbc-af7e-9aa9f4bd12b6.svg",
+        "heading": "Build your creative habit",
+        "text": "airplein is the free iPhone app Sam and I are building to help you get outside and paint, draw or sketch more often. Any medium, any skill level.",
+        "learn_more_link": "https://airplein.com"
+      }
+    }
+  },
+  "order": ["intro", "collections", "cards", "airplein"]
+}
