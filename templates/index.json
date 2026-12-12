@@ -51,6 +51,7 @@
           "type": "collection",
           "settings": {
             "collection": "",
+            "image": "shopify://shop_images/AGB_7422.jpg",
             "title": "Wildflower Dreams"
           }
         },
@@ -60,19 +61,11 @@
             "collection": "",
             "title": "Plein Air in the South"
           }
-        },
-        "c3": {
-          "type": "collection",
-          "settings": {
-            "collection": "",
-            "title": "The Mountains are Home"
-          }
         }
       },
       "block_order": [
         "c1",
-        "c2",
-        "c3"
+        "c2"
       ],
       "settings": {
         "eyebrow": "Gallery Archive",

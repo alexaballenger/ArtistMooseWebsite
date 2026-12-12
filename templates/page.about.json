@@ -1,39 +1,143 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
-    "hero": { "type": "am-image-text", "settings": {
-      "image_ratio": "640 / 760", "image_right": true, "rounded": true, "background": "bg",
-      "eyebrow": "About the artist", "heading": "Alexa Musso", "heading_style": "display",
-      "details": "Colorado landscape painter  ·  Arvada, Colorado",
-      "quote": "Painting landscapes as they feel, not just as they are.",
-      "text": "",
-      "button_label_1": "Shop Art & Kits", "button_link_1": "shopify://collections/all",
-      "button_label_2": "Get Airplein", "button_link_2": "https://airplein.com",
-      "link_label": ""
-    } },
-    "statement": { "type": "am-statement-center", "settings": {} },
+    "hero": {
+      "type": "am-image-text",
+      "settings": {
+        "image": "shopify://shop_images/Screenshot_2026-12-04_at_5.29.13_PM.png",
+        "image_ratio": "640 / 760",
+        "image_right": true,
+        "rounded": true,
+        "background": "bg",
+        "eyebrow": "About the artist",
+        "heading": "Alexa Musso",
+        "heading_style": "display",
+        "details": "Colorado landscape painter  ·  Arvada, Colorado",
+        "quote": "Painting landscapes as they feel, not just as they are.",
+        "text": "",
+        "button_label_1": "Shop Art & Kits",
+        "button_link_1": "shopify://collections/all",
+        "button_label_2": "Get Airplein",
+        "button_link_2": "https://airplein.com",
+        "link_label": "",
+        "link": "",
+        "link_style": "arrow"
+      }
+    },
+    "statement": {
+      "type": "am-statement-center",
+      "settings": {
+        "eyebrow": "Artist statement",
+        "heading": "I paint the emotional atmosphere of wild places all around us, capturing not just how they look, but how it feels to remember them once you’ve left.",
+        "text": "<p>Artist Moose is my creative practice as a contemporary impressionist landscape artist and designer based in Arvada, Colorado.</p>",
+        "background": "alt"
+      }
+    },
     "story": {
       "type": "am-story",
       "blocks": {
-        "f1": { "type": "fact", "settings": { "label": "Based in", "value": "Arvada, Colorado" } },
-        "f2": { "type": "fact", "settings": { "label": "Studied", "value": "Environmental Studies, CU Boulder" } },
-        "f3": { "type": "fact", "settings": { "label": "Roots", "value": "Southwest Florida" } },
-        "f4": { "type": "fact", "settings": { "label": "Practice", "value": "En plein air, in oils" } }
+        "f1": {
+          "type": "fact",
+          "settings": {
+            "label": "Based in",
+            "value": "Arvada, Colorado"
+          }
+        },
+        "f2": {
+          "type": "fact",
+          "settings": {
+            "label": "Studied",
+            "value": "Environmental Studies, CU Boulder"
+          }
+        },
+        "f3": {
+          "type": "fact",
+          "settings": {
+            "label": "Roots",
+            "value": "Southwest Florida"
+          }
+        },
+        "f4": {
+          "type": "fact",
+          "settings": {
+            "label": "Practice",
+            "value": "En plein air, in oils"
+          }
+        }
       },
-      "block_order": ["f1", "f2", "f3", "f4"],
-      "settings": {}
+      "block_order": [
+        "f1",
+        "f2",
+        "f3",
+        "f4"
+      ],
+      "settings": {
+        "eyebrow": "My story",
+        "heading": "From Florida coastlines to the Colorado Rockies",
+        "column_1": "<p>I grew up in Southwest Florida, where days outside shaped the way I see the world. Surrounded by water and coastal landscapes, Florida is where I first learned to paint, guided by my mom and my high school art teacher Rene Conti, both of whom remain my biggest inspirations to this day.</p><p>They introduced me to painting en plein air, a practice that would later become the foundation of my artistic voice.</p>",
+        "column_2": "<p>After high school, I moved to Colorado for college and earned a degree in Environmental Studies from CU Boulder, deepening my love of the natural world. During those years I painted constantly, exploring different styles and mediums including acrylic, oils, and digital design.</p><p>After graduating, I put my painting career on hold to pursue work in graphic design, marketing, and eventually product and user experience design. Even then, painting never really left me. It stayed quietly in the background until I returned to it with new perspective.</p>"
+      }
     },
-    "work_now": { "type": "am-image-text", "settings": {
-      "image_ratio": "577 / 614", "image_right": false, "background": "bg",
-      "eyebrow": "My work now", "heading": "Painted as if remembered from a dream", "heading_style": "h2",
-      "text": "<p>Everything I practiced and studied over the years has led to the work I share today.</p><p>I paint the natural world as if it were remembered from a dream: loose brushstrokes, softened edges, and layered color that evoke familiarity and emotion rather than strict realism. My paintings aren’t meant to be exact replicas of a place, but sensory impressions of what it felt like to be there.</p>",
-      "link_label": "Explore the collections", "link": "shopify://collections", "link_style": "arrow"
-    } },
-    "life": { "type": "am-image-text", "settings": {
-      "image_ratio": "560 / 680", "image_right": true, "rounded": true, "background": "alt",
-      "eyebrow": "Life outside of work", "heading": "Trails, skis, and two very good dogs", "heading_style": "h2",
-      "text": "<p>When I’m not painting, I enjoy hiking, skiing, trail running, and exploring with my husband Sam and our two dogs, Rocket and Hazel.</p><p>My husband and I are also building our own software designed to help artists spend more time outdoors creating, while making it easier for new artists to begin a painting practice of their own.</p><p>Encouraging creativity in nature, both for myself and for others, is one of the most meaningful parts of my work.</p>",
-      "link_label": "Check out Airplein", "link": "https://airplein.com", "link_style": "pill"
-    } }
+    "work_now": {
+      "type": "am-image-text",
+      "settings": {
+        "image": "shopify://shop_images/Screenshot_2026-09-27_at_1.47.05_PM.png",
+        "image_ratio": "577 / 614",
+        "image_right": false,
+        "rounded": false,
+        "background": "bg",
+        "eyebrow": "My work now",
+        "heading": "Painted as if remembered from a dream",
+        "heading_style": "h2",
+        "details": "",
+        "quote": "",
+        "text": "<p>Everything I practiced and studied over the years has led to the work I share today.</p><p>I paint the natural world as if it were remembered from a dream: loose brushstrokes, softened edges, and layered color that evoke familiarity and emotion rather than strict realism. My paintings aren’t meant to be exact replicas of a place, but sensory impressions of what it felt like to be there.</p>",
+        "button_label_1": "",
+        "button_link_1": "",
+        "button_label_2": "",
+        "button_link_2": "",
+        "link_label": "Explore the collections",
+        "link": "shopify://collections",
+        "link_style": "arrow"
+      }
+    },
+    "life": {
+      "type": "am-image-text",
+      "settings": {
+        "image": "shopify://shop_images/78-Alexa-Sam-Wedding.jpg",
+        "image_ratio": "560 / 680",
+        "image_right": true,
+        "rounded": true,
+        "background": "alt",
+        "eyebrow": "Life outside of work",
+        "heading": "Trails, skis, and two very good dogs",
+        "heading_style": "h2",
+        "details": "",
+        "quote": "",
+        "text": "<p>When I’m not painting, I enjoy hiking, skiing, trail running, and exploring with my husband Sam and our two dogs, Rocket and Hazel.</p><p>My husband and I are also building our own software designed to help artists spend more time outdoors creating, while making it easier for new artists to begin a painting practice of their own.</p><p>Encouraging creativity in nature, both for myself and for others, is one of the most meaningful parts of my work.</p>",
+        "button_label_1": "",
+        "button_link_1": "",
+        "button_label_2": "",
+        "button_link_2": "",
+        "link_label": "Check out Airplein",
+        "link": "https://airplein.com",
+        "link_style": "pill"
+      }
+    }
   },
-  "order": ["hero", "statement", "story", "work_now", "life"]
+  "order": [
+    "hero",
+    "statement",
+    "story",
+    "work_now",
+    "life"
+  ]
 }
