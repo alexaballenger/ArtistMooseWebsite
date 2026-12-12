@@ -12,8 +12,8 @@
     "hero": {
       "type": "am-hero",
       "settings": {
-        "heading": "Expressive landscapes exploring the joy of nature, painted outside",
-        "text": "<p>Plein air oil paintings made on location and inspired by the wild places I love.</p>",
+        "heading": "Expressive landscapes exploring the joy of nature",
+        "text": "<p>Plein air and studio paintings inspired by the wild places I love.</p>",
         "image": "shopify://shop_images/AGB_7229.jpg",
         "button_label_1": "Shop Art & Kits",
         "button_link_1": "",
