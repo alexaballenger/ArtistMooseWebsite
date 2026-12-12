@@ -50,7 +50,7 @@
         "c1": {
           "type": "collection",
           "settings": {
-            "collection": "",
+            "collection": "wildflower-dreams",
             "image": "shopify://shop_images/AGB_7422.jpg",
             "title": "Wildflower Dreams"
           }
@@ -58,8 +58,8 @@
         "c2": {
           "type": "collection",
           "settings": {
-            "collection": "",
-            "title": "Plein Air in the South"
+            "collection": "spring-summer-fall-en-plein-air",
+            "title": "A year of plein air"
           }
         }
       },
@@ -71,7 +71,7 @@
         "eyebrow": "Gallery Archive",
         "heading": "Explore by collection",
         "link_label": "View all collections",
-        "link": "",
+        "link": "shopify://collections",
         "card_link_label": "Explore collection"
       }
     },
