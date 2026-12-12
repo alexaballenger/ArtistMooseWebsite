@@ -1,6 +1,6 @@
 {%- comment -%}
   Figma "Card/Product": image with a pill badge, title, price.
-  Badge text: product metafield custom.badge (e.g. "Limited · 1 of 50"), else "Sold out", else the product type.
+  Badge text: product metafield custom.badge (e.g. "Limited · 1 of 50"), else "Sold", else the product type.
   Sold-out originals show "Join the Collector’s List" instead of a price.
   Usage: {% render 'am-product-card', product: product, index: forloop.index %}
 {%- endcomment -%}
@@ -8,7 +8,7 @@
   assign badge = product.metafields.custom.badge.value | default: product.metafields.custom.badge
   if badge == blank
     if product.available == false
-      assign badge = 'Sold out'
+      assign badge = 'Sold'
     else
       assign badge = product.type
     endif
