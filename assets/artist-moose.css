@@ -663,21 +663,21 @@ a.am-eyebrow:hover { text-decoration: underline; text-underline-offset: 4px; }
 .shopify-section-group-footer-group .am-section--tight { padding-top: 64px; padding-bottom: 0; }
 .shopify-section-group-footer-group .am-footer { padding-top: 64px; }
 
-/* ---------- Gallery grid, "uniform" layout: same-size square tiles so titles line up (like the Shop) ---------- */
-.am-artgrid--uniform { grid-template-columns: repeat(3, 1fr); gap: 56px 32px; }
-.am-artgrid--uniform .am-art, .am-artgrid--uniform .am-commission { grid-column: auto; }
-.am-artgrid--uniform .am-art__media { background: #f1ece3; }
-.am-artgrid--uniform .am-art__media img { object-fit: contain; padding: 8%; box-sizing: border-box; }
-.am-artgrid--uniform .am-art { gap: 14px; }
-.am-artgrid--uniform .am-art__caption { flex-direction: column; align-items: flex-start; gap: 4px; }
-.am-artgrid--uniform .am-art__title {
-  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-}
-.am-artgrid--uniform .am-art__cta { margin-top: 2px; }
-.am-artgrid--uniform .am-commission { align-self: stretch; min-height: 0; padding: 40px; }
-@media (max-width: 989px) {
-  .am-artgrid--uniform { grid-template-columns: repeat(2, 1fr); gap: 48px 24px; }
-}
-@media (max-width: 749px) {
-  .am-artgrid--uniform { grid-template-columns: 1fr; gap: 40px; }
+/* ---------- Gallery grid, natural layout: line up each row ----------
+   Paintings keep their own shapes and grouping (landscapes 2 across, portraits 3 across).
+   Each row's paintings sit on a shared baseline and every caption in the row starts on the same line. */
+@supports (grid-template-rows: subgrid) {
+  .am-artgrid--natural { gap: 0 40px; }
+  .am-artgrid--natural .am-art {
+    display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 14px;
+    padding-bottom: 72px;
+  }
+  /* Paintings in a row share one height; a slightly shorter photo fills it by trimming a sliver of its backdrop. */
+  .am-artgrid--natural .am-art__media { align-self: stretch; height: 100%; }
+  .am-artgrid--natural .am-art__caption { align-self: start; }
+  .am-artgrid--natural .am-commission { grid-row: span 2; margin-bottom: 72px; }
+  @media (max-width: 749px) {
+    .am-artgrid--natural .am-art { padding-bottom: 40px; }
+    .am-artgrid--natural .am-commission { margin-bottom: 40px; }
+  }
 }
