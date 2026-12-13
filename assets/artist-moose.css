@@ -658,3 +658,7 @@ a.am-eyebrow:hover { text-decoration: underline; text-underline-offset: 4px; }
   }
   .am-reveal-ready .am-reveal.is-visible { opacity: 1; transform: none; }
 }
+
+/* ---------- Footer group: Work with me, Be in the know and the sign-off footer sit 64px apart on every page ---------- */
+.shopify-section-group-footer-group .am-section--tight { padding-top: 64px; padding-bottom: 0; }
+.shopify-section-group-footer-group .am-footer { padding-top: 64px; }
