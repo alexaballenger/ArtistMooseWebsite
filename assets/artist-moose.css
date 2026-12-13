@@ -662,3 +662,21 @@ a.am-eyebrow:hover { text-decoration: underline; text-underline-offset: 4px; }
 /* ---------- Footer group: Work with me, Be in the know and the sign-off footer sit 64px apart on every page ---------- */
 .shopify-section-group-footer-group .am-section--tight { padding-top: 64px; padding-bottom: 0; }
 .shopify-section-group-footer-group .am-footer { padding-top: 64px; }
+
+/* ---------- Gallery grid, natural layout: line up each row ----------
+   Paintings keep their own shapes and grouping (landscapes 2 across, portraits 3 across).
+   Each row's paintings sit on a shared baseline and every caption in the row starts on the same line. */
+@supports (grid-template-rows: subgrid) {
+  .am-artgrid--natural { gap: 0 40px; }
+  .am-artgrid--natural .am-art {
+    display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 14px;
+    padding-bottom: 72px;
+  }
+  .am-artgrid--natural .am-art__media { align-self: end; }
+  .am-artgrid--natural .am-art__caption { align-self: start; }
+  .am-artgrid--natural .am-commission { grid-row: span 2; margin-bottom: 72px; }
+  @media (max-width: 749px) {
+    .am-artgrid--natural .am-art { padding-bottom: 40px; }
+    .am-artgrid--natural .am-commission { margin-bottom: 40px; }
+  }
+}
