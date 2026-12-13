@@ -18,7 +18,7 @@
     "grid": {
       "type": "am-artwork-grid",
       "settings": {
-        "layout": "uniform",
+        "layout": "natural",
         "show_commission_card": true,
         "cc_link": "shopify://pages/connect"
       }
