@@ -1,7 +1,8 @@
 {%- comment -%}
   Figma "Artwork/…": painting + caption (title, medium · size, Inquire / price).
   Medium and size come from product metafields custom.medium and custom.dimensions.
-  layout: 'natural' keeps the painting's own shape; 'square' crops to a square tile.
+  layout: 'natural' keeps the painting's own shape; 'square' crops to a square tile;
+  'uniform' shows the whole painting on a same-size square mat so rows line up (like the Shop).
   Tag a product "layout:half" to show a portrait 2-across, or "layout:full" for full width.
 {%- endcomment -%}
 {%- liquid
@@ -21,7 +22,7 @@
   assign dims = product.metafields.custom.dimensions.value
 -%}
 <article class="am-art am-art--{{ orient }}">
-  <a href="{{ product.url }}" class="am-art__media am-media" style="aspect-ratio: {% if layout == 'square' %}1 / 1{% else %}{{ ratio }}{% endif %};">
+  <a href="{{ product.url }}" class="am-art__media am-media" style="aspect-ratio: {% if layout == 'square' or layout == 'uniform' %}1 / 1{% else %}{{ ratio }}{% endif %};">
     {%- if media -%}
       {{ media | image_url: width: 1800 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 50vw, 100vw', widths: '400, 600, 900, 1200, 1800', alt: media.alt | default: product.title }}
     {%- else -%}
