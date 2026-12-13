@@ -672,7 +672,8 @@ a.am-eyebrow:hover { text-decoration: underline; text-underline-offset: 4px; }
     display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 14px;
     padding-bottom: 72px;
   }
-  .am-artgrid--natural .am-art__media { align-self: end; }
+  /* Paintings in a row share one height; a slightly shorter photo fills it by trimming a sliver of its backdrop. */
+  .am-artgrid--natural .am-art__media { align-self: stretch; height: 100%; }
   .am-artgrid--natural .am-art__caption { align-self: start; }
   .am-artgrid--natural .am-commission { grid-row: span 2; margin-bottom: 72px; }
   @media (max-width: 749px) {
