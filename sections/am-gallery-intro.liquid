@@ -10,7 +10,7 @@
       <span aria-current="page">{{ collection.title | escape }}</span>
     </nav>
   {%- endif -%}
-  <h1 class="am-display">{{ section.settings.heading | escape }}</h1>
+  {%- if section.settings.heading != blank -%}<h1 class="am-display">{{ section.settings.heading | escape }}</h1>{%- endif -%}
   {%- if section.settings.tagline != blank -%}<p class="am-quote am-gintro__tagline">{{ section.settings.tagline | escape }}</p>{%- endif -%}
   {%- assign menu = section.settings.menu -%}
   {%- if menu != blank and menu.links.size > 0 -%}
