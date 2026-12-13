@@ -4,12 +4,16 @@
       "type": "am-gallery-intro",
       "settings": {
         "show_breadcrumb": true,
-        "breadcrumb_label": "Gallery"
+        "breadcrumb_label": "Gallery",
+        "heading": "",
+        "tagline": ""
       }
     },
     "statement": {
       "type": "am-collection-statement",
-      "settings": {}
+      "settings": {
+        "title_as_h1": true
+      }
     },
     "grid": {
       "type": "am-artwork-grid",

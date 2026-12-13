@@ -19,7 +19,7 @@
 <section class="am-statement">
   <div class="am-statement__title">
     {%- if eyebrow != blank -%}<p class="am-eyebrow">{{ eyebrow | escape }}</p>{%- endif -%}
-    <h2 class="am-h2">{{ title | escape }}</h2>
+    {%- if section.settings.title_as_h1 -%}<h1 class="am-h2">{{ title | escape }}</h1>{%- else -%}<h2 class="am-h2">{{ title | escape }}</h2>{%- endif -%}
     {%- if details != blank -%}<p class="am-small">{{ details | escape }}</p>{%- endif -%}
   </div>
   <div class="am-statement__text">
@@ -32,6 +32,7 @@
 {
   "name": "Collection statement",
   "settings": [
+    { "type": "checkbox", "id": "title_as_h1", "label": "Use the title as the page heading (H1)", "default": false, "info": "Turn on when the Gallery intro above has no heading." },
     { "type": "paragraph", "content": "On collection pages this reads the collection's title, description and its custom.eyebrow, custom.details and custom.lead metafields. These settings are fallbacks." },
     { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
     { "type": "text", "id": "title", "label": "Title override" },
