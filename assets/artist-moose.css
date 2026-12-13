@@ -364,6 +364,8 @@ a.am-eyebrow:hover { text-decoration: underline; text-underline-offset: 4px; }
   display: flex; flex-direction: column; align-items: flex-start; gap: 24px;
   padding: 72px var(--am-gutter) 40px; max-width: var(--am-max); margin: 0 auto;
 }
+/* Collection pages (no heading): breadcrumb, 24px, divider. Figma 31:423 desktop 24px top; 32:472 phones 48 top / 40 bottom. */
+.am-gintro--compact { padding-top: 24px; padding-bottom: 0; gap: 24px; }
 .am-chips { display: flex; gap: 10px; padding-top: 16px; max-width: 100%; }
 .am-chip {
   padding: 12px 20px; border-radius: 999px; border: 1px solid var(--am-line);
@@ -374,6 +376,7 @@ a.am-eyebrow:hover { text-decoration: underline; text-underline-offset: 4px; }
 @media (max-width: 749px) {
   .am-gintro { padding-top: 40px; gap: 20px; }
   .am-gintro__tagline { font-size: 22px; }
+  .am-gintro--compact { padding-top: 48px; padding-bottom: 40px; gap: 24px; }
   .am-chips {
     overflow-x: auto; scrollbar-width: none; padding-top: 4px;
     margin: 0 calc(-1 * var(--am-gutter)); padding-left: var(--am-gutter); padding-right: var(--am-gutter); max-width: none; width: calc(100% + 2 * var(--am-gutter));
@@ -381,17 +384,18 @@ a.am-eyebrow:hover { text-decoration: underline; text-underline-offset: 4px; }
   .am-chips::-webkit-scrollbar { display: none; }
 }
 
+/* Collection statement (Figma "Gallery — Desktop 1440" 31:437 / Mobile 32:486):
+   eyebrow + title, then the statement full width; 24 top / 64 bottom on desktop, 0 / 56 on phones. */
 .am-statement {
-  display: flex; gap: 96px; align-items: flex-start;
-  padding: 56px var(--am-gutter) 72px; max-width: var(--am-max); margin: 0 auto;
+  display: flex; flex-direction: column; gap: 24px; align-items: stretch;
+  padding: 24px var(--am-gutter) 64px; max-width: var(--am-max); margin: 0 auto;
 }
-.am-statement__title { flex: 0 0 420px; display: flex; flex-direction: column; gap: 16px; }
-.am-statement__title .am-small { max-width: 380px; }
-.am-statement__text { flex: 1 1 0; display: flex; flex-direction: column; gap: 20px; min-width: 0; }
-@media (max-width: 989px) {
-  .am-statement { flex-direction: column; gap: 24px; padding-top: 40px; padding-bottom: 48px; }
-  .am-statement__title { flex: none; }
-  .am-statement .am-quote { font-size: 22px; }
+.am-statement__title { display: flex; flex-direction: column; gap: 16px; max-width: 420px; }
+.am-statement__text { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.am-statement__text p { margin: 0; }
+@media (max-width: 749px) {
+  .am-statement { padding-top: 0; padding-bottom: 56px; }
+  .am-statement__title { max-width: none; }
 }
 
 .am-artgrid-section { padding: 0 var(--am-gutter) var(--am-section-y); max-width: var(--am-max); margin: 0 auto; }

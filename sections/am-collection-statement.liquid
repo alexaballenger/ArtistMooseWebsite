@@ -1,5 +1,6 @@
 {%- comment -%}
-  Figma "Collection statement": eyebrow, title and details on the left; italic lead + description on the right.
+  Figma "Collection statement" (Dec 2026): eyebrow + title, then the statement paragraphs full width underneath.
+  (The details line is no longer shown; the lead prints as the first plain paragraph.)
   On a collection page it reads the collection's own content:
     title       -> collection title
     description -> collection description (Products > Collections > Description)
@@ -20,11 +21,10 @@
   <div class="am-statement__title">
     {%- if eyebrow != blank -%}<p class="am-eyebrow">{{ eyebrow | escape }}</p>{%- endif -%}
     {%- if section.settings.title_as_h1 -%}<h1 class="am-h2">{{ title | escape }}</h1>{%- else -%}<h2 class="am-h2">{{ title | escape }}</h2>{%- endif -%}
-    {%- if details != blank -%}<p class="am-small">{{ details | escape }}</p>{%- endif -%}
   </div>
-  <div class="am-statement__text">
-    {%- if lead != blank -%}<p class="am-quote am-quote--ink">{{ lead | escape }}</p>{%- endif -%}
-    <div class="am-body">{{ body }}</div>
+  <div class="am-statement__text am-body">
+    {%- if lead != blank -%}<p>{{ lead | escape }}</p>{%- endif -%}
+    {{ body }}
   </div>
 </section>
 
@@ -36,8 +36,8 @@
     { "type": "paragraph", "content": "On collection pages this reads the collection's title, description and its custom.eyebrow, custom.details and custom.lead metafields. These settings are fallbacks." },
     { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
     { "type": "text", "id": "title", "label": "Title override" },
-    { "type": "text", "id": "details", "label": "Details line" },
-    { "type": "text", "id": "lead", "label": "Italic lead" },
+    { "type": "text", "id": "details", "label": "Details line", "info": "Not shown in the current design." },
+    { "type": "text", "id": "lead", "label": "First paragraph" },
     { "type": "richtext", "id": "text", "label": "Text" }
   ],
   "presets": [ { "name": "Collection statement" } ]

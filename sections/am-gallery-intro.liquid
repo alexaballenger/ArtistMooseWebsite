@@ -2,7 +2,7 @@
   Figma "Gallery intro": optional "Gallery / Collection" breadcrumb (collection pages),
   big title, italic tagline, optional collection chips, divider.
 {%- endcomment -%}
-<section class="am-gintro">
+<section class="am-gintro{% if section.settings.heading == blank %} am-gintro--compact{% endif %}">
   {%- if section.settings.show_breadcrumb and collection != blank -%}
     <nav class="am-small am-crumbs" aria-label="Breadcrumb">
       <a href="{{ section.settings.breadcrumb_link | default: '/pages/gallery' }}">{{ section.settings.breadcrumb_label | default: 'Gallery' | escape }}</a>
