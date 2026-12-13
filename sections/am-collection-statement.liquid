@@ -13,7 +13,6 @@
   assign c = collection
   assign eyebrow = c.metafields.custom.eyebrow.value | default: section.settings.eyebrow
   assign title = section.settings.title | default: c.title
-  assign details = c.metafields.custom.details.value | default: section.settings.details
   assign lead = c.metafields.custom.lead.value | default: section.settings.lead
   assign body = c.description | default: section.settings.text
 -%}
