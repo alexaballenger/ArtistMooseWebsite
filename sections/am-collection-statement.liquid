@@ -1,6 +1,6 @@
 {%- comment -%}
   Figma "Collection statement" (Dec 2026): eyebrow + title, then the statement paragraphs full width underneath.
-  (The details line is no longer shown; the lead prints as the first plain paragraph.)
+  (The details line is no longer shown; the lead prints as an italic first line.)
   On a collection page it reads the collection's own content:
     title       -> collection title
     description -> collection description (Products > Collections > Description)
@@ -21,9 +21,9 @@
     {%- if eyebrow != blank -%}<p class="am-eyebrow">{{ eyebrow | escape }}</p>{%- endif -%}
     {%- if section.settings.title_as_h1 -%}<h1 class="am-h2">{{ title | escape }}</h1>{%- else -%}<h2 class="am-h2">{{ title | escape }}</h2>{%- endif -%}
   </div>
-  <div class="am-statement__text am-body">
-    {%- if lead != blank -%}<p>{{ lead | escape }}</p>{%- endif -%}
-    {{ body }}
+  <div class="am-statement__text">
+    {%- if lead != blank -%}<p class="am-quote am-quote--ink">{{ lead | escape }}</p>{%- endif -%}
+    <div class="am-body">{{ body }}</div>
   </div>
 </section>
 
@@ -36,7 +36,7 @@
     { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
     { "type": "text", "id": "title", "label": "Title override" },
     { "type": "text", "id": "details", "label": "Details line", "info": "Not shown in the current design." },
-    { "type": "text", "id": "lead", "label": "First paragraph" },
+    { "type": "text", "id": "lead", "label": "Italic lead" },
     { "type": "richtext", "id": "text", "label": "Text" }
   ],
   "presets": [ { "name": "Collection statement" } ]
