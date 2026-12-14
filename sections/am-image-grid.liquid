@@ -1,0 +1,48 @@
+{%- comment -%}
+  Figma "Studio Archive" square grid: a plain portfolio of images uploaded right here in the theme editor
+  (no products). Square tiles 3 across on desktop, one full-width square per row on phones.
+  Each image block can have an optional caption (shown under the tile) and opens full size when tapped.
+{%- endcomment -%}
+<section class="am-artgrid-section am-imggrid">
+  <div class="am-artgrid am-artgrid--square">
+    {%- for block in section.blocks -%}
+      {%- assign img = block.settings.image -%}
+      <figure class="am-imggrid__item" {{ block.shopify_attributes }}>
+        {%- if img -%}
+          <a href="{{ img | image_url: width: 2400 }}" class="am-art__media am-media am-imggrid__media" target="_blank" rel="noopener">
+            {{ img | image_url: width: 1200 | image_tag: loading: 'lazy', sizes: '(min-width: 750px) 33vw, 100vw', widths: '400, 600, 800, 1200', alt: block.settings.caption | default: img.alt }}
+          </a>
+        {%- else -%}
+          <div class="am-art__media am-media am-imggrid__media">{{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}</div>
+        {%- endif -%}
+        {%- if block.settings.caption != blank -%}
+          <figcaption class="am-cap__meta am-imggrid__caption">{{ block.settings.caption | escape }}</figcaption>
+        {%- endif -%}
+      </figure>
+    {%- else -%}
+      <p class="am-body">Add paintings in the theme editor: select this section and click “Add image”.</p>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Image grid",
+  "class": "am-imggrid-section",
+  "max_blocks": 50,
+  "settings": [
+    { "type": "paragraph", "content": "Square tiles, 3 across (one per row on phones). Photos are cropped to a square. Drag images to change the order." }
+  ],
+  "blocks": [
+    {
+      "type": "image",
+      "name": "Image",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "caption", "label": "Caption (optional)", "info": "Shown under the image, e.g. “Crested Butte, 2018”. Also used as the image description for screen readers." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Image grid", "blocks": [{ "type": "image" }, { "type": "image" }, { "type": "image" }] }]
+}
+{% endschema %}
