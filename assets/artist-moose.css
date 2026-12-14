@@ -414,9 +414,6 @@ a.am-eyebrow:hover { text-decoration: underline; text-underline-offset: 4px; }
 .am-art__media { display: block; width: 100%; }
 .am-art__caption { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
 .am-art__details { display: flex; flex-direction: column; gap: 4px; min-width: 0; color: var(--am-accent); }
-.am-art__title a { color: var(--am-accent); text-decoration: none; }
-.am-art__medium { color: var(--am-accent); }
-.am-art__title a:hover, .am-art__title a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
 .am-commission {
   display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 20px;
   min-height: 513px; padding: 56px; background: #f1ece3;
@@ -555,7 +552,6 @@ a.am-eyebrow:hover { text-decoration: underline; text-underline-offset: 4px; }
 /* ---------- Dawn pages (shop, product, cart, search) ---------- */
 .am .button, .am .shopify-payment-button__button--unbranded { font-family: var(--am-font-sans); font-weight: 500; letter-spacing: .02em; }
 .am .product__title h1, .am .product__title h2, .am .collection-hero__title, .am .main-page-title, .am .title--primary { font-family: var(--am-font-serif); font-weight: 400; letter-spacing: -0.005em; }
-.am .card__heading { font-family: var(--am-font-sans); font-size: var(--am-text); font-weight: 400; }
 .am .price { font-family: var(--am-font-sans); color: var(--am-muted); letter-spacing: 0; }
 .am .badge { border-radius: 999px; background: var(--am-surface); color: var(--am-ink); text-transform: uppercase; letter-spacing: .14em; font-size: 11px; border: 0; }
 .am .field__input, .am .select__select, .am .customer .field input { border-radius: 8px; }
@@ -619,14 +615,12 @@ a.am-eyebrow:hover { text-decoration: underline; text-underline-offset: 4px; }
 /* Title then price right under it (Free People style); long titles wrap to at most two lines */
 #product-grid .card__information { padding: 14px 0 28px; }
 #product-grid .card__heading {
-  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.4;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.25;
 }
 #product-grid .card-information > .caption-large:empty { display: none; }
 #product-grid .card-information { margin-top: 6px; }
 #product-grid .card-information > * + * { margin-top: 0 !important; }
 #product-grid .grid__item, #product-grid .card-wrapper { height: 100%; }
-/* Card price matches the body text size (card title uses .am .card__heading) */
-#product-grid .price, #product-grid .price .price-item { font-size: var(--am-text); }
 /* "Filter:", "Sort by:" and the product count in the body font, same size and color as the filters */
 .am .facet-filters__label, .am .product-count__text, .am .facets__heading {
   font-family: var(--am-font-sans); font-weight: 400; font-size: var(--am-text); letter-spacing: inherit;
@@ -693,4 +687,26 @@ a.am-eyebrow:hover { text-decoration: underline; text-underline-offset: 4px; }
     .am-artgrid--natural .am-art { padding-bottom: 40px; }
     .am-artgrid--natural .am-commission { margin-bottom: 40px; }
   }
+}
+
+/* ---------- Painting info: identical on Gallery pages and Shop cards ---------- */
+/* Title (serif, green) / medium · size (green) / price or "Sold". Markup: am-artwork + card-product, info from snippets/am-art-info */
+.am .am-cap__title, .am .card__heading {
+  font-family: var(--am-font-serif); font-weight: 500; font-size: 22px; line-height: 1.25;
+  letter-spacing: 0; color: var(--am-accent); margin: 0;
+}
+.am .am-cap__title a, .am .card__heading a { color: inherit; text-decoration: none; }
+.am .am-cap__title a:hover, .am .am-cap__title a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+.am .am-cap__meta, .am .am-cap__price {
+  margin: 0; font-family: var(--am-font-sans); font-size: var(--am-text); line-height: 1.5; letter-spacing: 0;
+}
+.am .am-cap__meta { color: var(--am-accent); }
+.am .am-cap__price { color: var(--am-ink); }
+.am .am-cap__price--sold { color: var(--am-muted); }
+.am-art__details { gap: 4px; }
+#product-grid .card-information { display: flex; flex-direction: column; gap: 4px; margin-top: 4px; }
+/* Sold status lives in the text line now, not as a badge on the photo */
+.am .card__badge { display: none; }
+@media (max-width: 749px) {
+  .am .am-cap__title, .am .card__heading { font-size: 18px; }
 }
