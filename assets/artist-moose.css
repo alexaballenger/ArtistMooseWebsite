@@ -392,10 +392,11 @@ a.am-eyebrow:hover { text-decoration: underline; text-underline-offset: 4px; }
 }
 .am-statement__title { display: flex; flex-direction: column; gap: 16px; max-width: 420px; }
 .am-statement__text { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
-.am-statement__text p { margin: 0; }
+.am-statement__text > p { margin: 0; }
 @media (max-width: 749px) {
   .am-statement { padding-top: 0; padding-bottom: 56px; }
   .am-statement__title { max-width: none; }
+  .am-statement .am-quote { font-size: 22px; }
 }
 
 .am-artgrid-section { padding: 0 var(--am-gutter) var(--am-section-y); max-width: var(--am-max); margin: 0 auto; }
