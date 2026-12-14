@@ -701,7 +701,7 @@ a.am-eyebrow:hover { text-decoration: underline; text-underline-offset: 4px; }
   margin: 0; font-family: var(--am-font-sans); font-size: var(--am-text); line-height: 1.5; letter-spacing: 0;
 }
 .am .am-cap__meta { color: var(--am-accent); }
-.am .am-cap__price { color: var(--am-ink); }
+.am .am-cap__price { color: var(--am-accent); }
 .am-art__details { gap: 4px; }
 #product-grid .card-information { display: flex; flex-direction: column; gap: 4px; margin-top: 4px; }
 /* "Sold" badge on the photo, same on Shop cards (Dawn card__badge) and Gallery pages */
