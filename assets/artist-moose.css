@@ -692,7 +692,7 @@ a.am-eyebrow:hover { text-decoration: underline; text-underline-offset: 4px; }
 /* ---------- Painting info: identical on Gallery pages and Shop cards ---------- */
 /* Title (serif, green) / medium · size (green) / price or "Sold". Markup: am-artwork + card-product, info from snippets/am-art-info */
 .am .am-cap__title, .am .card__heading {
-  font-family: var(--am-font-serif); font-weight: 500; font-size: 22px; line-height: 1.25;
+  font-family: var(--am-font-serif); font-weight: 500; font-size: 18px; line-height: 1.25;
   letter-spacing: 0; color: var(--am-accent); margin: 0;
 }
 .am .am-cap__title a, .am .card__heading a { color: inherit; text-decoration: none; }
@@ -707,5 +707,5 @@ a.am-eyebrow:hover { text-decoration: underline; text-underline-offset: 4px; }
 /* "Sold" badge on the photo, same on Shop cards (Dawn card__badge) and Gallery pages */
 .am-art__badge { position: absolute; left: 1.3rem; bottom: 1.3rem; z-index: 1; }
 @media (max-width: 749px) {
-  .am .am-cap__title, .am .card__heading { font-size: 18px; }
+  .am .am-cap__title, .am .card__heading { font-size: 16px; }
 }
