@@ -622,6 +622,13 @@ a.am-eyebrow:hover { text-decoration: underline; text-underline-offset: 4px; }
 #product-grid .card-information { margin-top: 6px; }
 #product-grid .card-information > * + * { margin-top: 0 !important; }
 #product-grid .grid__item, #product-grid .card-wrapper { height: 100%; }
+/* Card title and price use the same size as the Availability / Price filters */
+#product-grid .card__heading, #product-grid .price, #product-grid .price .price-item { font-size: 1.4rem; }
+/* "Filter:", "Sort by:" and the product count in the body font, same size and color as the filters */
+.am .facet-filters__label, .am .product-count__text, .am .facets__heading {
+  font-family: var(--am-font-sans); font-weight: 400; font-size: 1.4rem; letter-spacing: inherit;
+  color: rgba(var(--color-foreground), 0.75);
+}
 
 /* ---------- Connect: contact form + photo (Figma "Connect") ---------- */
 .am-contact {
