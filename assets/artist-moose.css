@@ -721,3 +721,12 @@ a.am-eyebrow:hover { text-decoration: underline; text-underline-offset: 4px; }
 .am-imggrid__item { margin: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 .am-imggrid__media { display: block; aspect-ratio: 1 / 1; }
 .am-imggrid__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* Product page: shipping lead time note under the price (sections/main-product.liquid, price block) */
+.am-lead-time {
+  margin: 0.8rem 0 0;
+  font-size: var(--am-text, 1.4rem);
+  line-height: 1.5;
+  font-style: italic;
+  color: rgba(var(--color-foreground), 0.75);
+}
