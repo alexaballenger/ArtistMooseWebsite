@@ -722,11 +722,31 @@ a.am-eyebrow:hover { text-decoration: underline; text-underline-offset: 4px; }
 .am-imggrid__media { display: block; aspect-ratio: 1 / 1; }
 .am-imggrid__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-/* Product page: shipping lead time note under the price (sections/main-product.liquid, price block) */
-.am-lead-time {
-  margin: 0.8rem 0 0;
+/* Product page: shipping, pickup and drop off info under the price (sections/main-product.liquid, price block) */
+.am-delivery {
+  margin: 1.6rem 0 0.4rem;
+  border-top: 1px solid rgba(var(--color-foreground), 0.12);
+}
+.am-delivery__row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  margin: 0;
+  padding: 1rem 0;
+  border-bottom: 1px solid rgba(var(--color-foreground), 0.12);
   font-size: var(--am-text, 1.4rem);
   line-height: 1.5;
-  font-style: italic;
-  color: rgba(var(--color-foreground), 0.75);
+}
+.am-delivery__label {
+  font-size: 1.1rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(var(--color-foreground), 0.6);
+}
+.am-delivery__text {
+  color: rgba(var(--color-foreground), 0.85);
+}
+.am-lead-time {
+  display: block;
+  margin-top: 0.2rem;
 }

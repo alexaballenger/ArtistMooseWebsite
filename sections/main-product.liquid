@@ -132,8 +132,33 @@
                       endif
                     endfor
                   -%}
-                  {%- if am_has_lead and product.available and am_lead_tag != blank -%}
-                    <p class="am-lead-time">{{ am_lead_text | escape }}</p>
+                  {%- if product.available -%}
+                    {%- liquid
+                      assign am_ship = block.settings.delivery_shipping | default: 'Ships insured from my studio in Arvada, Colorado.'
+                      assign am_pickup = block.settings.delivery_pickup
+                      assign am_dropoff = block.settings.delivery_dropoff
+                    -%}
+                    <div class="am-delivery">
+                      <p class="am-delivery__row">
+                        <span class="am-delivery__label">Shipping</span>
+                        <span class="am-delivery__text">
+                          {{- am_ship | escape -}}
+                          {%- if am_has_lead and am_lead_tag != blank %} <em class="am-lead-time">{{ am_lead_text | escape }}</em>{%- endif -%}
+                        </span>
+                      </p>
+                      {%- if am_pickup != blank -%}
+                        <p class="am-delivery__row">
+                          <span class="am-delivery__label">Local pickup</span>
+                          <span class="am-delivery__text">{{ am_pickup | escape }}</span>
+                        </p>
+                      {%- endif -%}
+                      {%- if am_dropoff != blank -%}
+                        <p class="am-delivery__row">
+                          <span class="am-delivery__label">Local drop off</span>
+                          <span class="am-delivery__text">{{ am_dropoff | escape }}</span>
+                        </p>
+                      {%- endif -%}
+                    </div>
                   {%- endif -%}
                   {%- if cart.taxes_included or cart.duties_included or shop.shipping_policy.body != blank -%}
                     <div class="product__tax caption rte">
@@ -828,6 +853,30 @@
           "id": "lead_time_text",
           "label": "Shipping lead time: note",
           "default": "Lead time for shipping is 5 business days. Each plein air study requires prep by hand before it ships."
+        },
+        {
+          "type": "header",
+          "content": "Shipping and delivery"
+        },
+        {
+          "type": "text",
+          "id": "delivery_shipping",
+          "label": "Shipping",
+          "default": "Ships insured from my studio in Arvada, Colorado."
+        },
+        {
+          "type": "text",
+          "id": "delivery_pickup",
+          "label": "Local pickup",
+          "default": "Free at my studio in Arvada. I’ll email you to set up a time.",
+          "info": "Leave blank to hide."
+        },
+        {
+          "type": "text",
+          "id": "delivery_dropoff",
+          "label": "Local drop off",
+          "default": "Free within 20 miles of Arvada. I’ll email you to confirm a time and place.",
+          "info": "Leave blank to hide."
         }
       ]
     },
