@@ -12,7 +12,7 @@
   <p class="am-cap__meta">{{ medium | escape }}{% if medium != blank and dims != blank %}&nbsp;&nbsp;·&nbsp;&nbsp;{% endif %}{{ dims | escape }}</p>
 {%- endif -%}
 {%- if product.available == false -%}
-  <p class="am-cap__price am-cap__price--sold">{{ 'products.product.sold_out' | t }}</p>
+  <p class="am-cap__price am-cap__price--sold">Sold</p>
 {%- elsif product.price > 0 -%}
   <p class="am-cap__price">{{ product.price | money_without_trailing_zeros }}</p>
 {%- endif -%}
