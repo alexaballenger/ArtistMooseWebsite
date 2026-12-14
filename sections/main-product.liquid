@@ -120,6 +120,21 @@
                       <span>{{ 'products.product.volume_pricing.note' | t }}</span>
                     </div>
                   {%- endif -%}
+                  {%- comment -%} Shipping lead time note (Artist Moose): shown on paintings for sale that carry the chosen tag {%- endcomment -%}
+                  {%- liquid
+                    assign am_lead_tag = block.settings.lead_time_tag | default: 'plein air' | downcase | strip
+                    assign am_lead_text = block.settings.lead_time_text | default: 'Lead time for shipping is 5 business days. Each plein air study requires prep by hand before it ships.'
+                    assign am_has_lead = false
+                    for t in product.tags
+                      assign t_down = t | downcase | strip
+                      if t_down == am_lead_tag
+                        assign am_has_lead = true
+                      endif
+                    endfor
+                  -%}
+                  {%- if am_has_lead and product.available and am_lead_tag != blank -%}
+                    <p class="am-lead-time">{{ am_lead_text | escape }}</p>
+                  {%- endif -%}
                   {%- if cart.taxes_included or cart.duties_included or shop.shipping_policy.body != blank -%}
                     <div class="product__tax caption rte">
                       {%- if cart.duties_included and cart.taxes_included -%}
@@ -799,7 +814,22 @@
     {
       "type": "price",
       "name": "t:sections.main-product.blocks.price.name",
-      "limit": 1
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "lead_time_tag",
+          "label": "Shipping lead time: product tag",
+          "default": "plein air",
+          "info": "Paintings for sale with this tag show the note below the price."
+        },
+        {
+          "type": "text",
+          "id": "lead_time_text",
+          "label": "Shipping lead time: note",
+          "default": "Lead time for shipping is 5 business days. Each plein air study requires prep by hand before it ships."
+        }
+      ]
     },
     {
       "type": "sku",
