@@ -16,11 +16,14 @@
       }
     },
     "grid": {
-      "type": "am-artwork-grid",
-      "settings": {
-        "layout": "square",
-        "show_commission_card": false
-      }
+      "type": "am-image-grid",
+      "settings": {},
+      "blocks": {
+        "img1": { "type": "image", "settings": {} },
+        "img2": { "type": "image", "settings": {} },
+        "img3": { "type": "image", "settings": {} }
+      },
+      "block_order": ["img1", "img2", "img3"]
     },
     "closing": {
       "type": "am-statement-center",
