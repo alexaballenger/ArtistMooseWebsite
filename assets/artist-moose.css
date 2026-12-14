@@ -709,3 +709,10 @@ a.am-eyebrow:hover { text-decoration: underline; text-underline-offset: 4px; }
 @media (max-width: 749px) {
   .am .am-cap__title, .am .card__heading { font-size: 16px; }
 }
+
+/* ---------- Product page: extra photos as even 4:5 tiles under the main photo ---------- */
+/* Main photo keeps its own shape; every other photo fills a 4:5 tile (cropped, like the Shop grid) so rows line up */
+@media screen and (min-width: 750px) {
+  .am .product--stacked .product__media-item:not(:first-child) .product-media-container { --aspect-ratio: 0.8; width: 100%; }
+  .am .product--stacked .product__media-item:not(:first-child) .product-media-container .media img { object-fit: cover; }
+}
