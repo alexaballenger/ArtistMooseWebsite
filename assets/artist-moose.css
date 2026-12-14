@@ -702,11 +702,10 @@ a.am-eyebrow:hover { text-decoration: underline; text-underline-offset: 4px; }
 }
 .am .am-cap__meta { color: var(--am-accent); }
 .am .am-cap__price { color: var(--am-ink); }
-.am .am-cap__price--sold { color: var(--am-muted); }
 .am-art__details { gap: 4px; }
 #product-grid .card-information { display: flex; flex-direction: column; gap: 4px; margin-top: 4px; }
-/* Sold status lives in the text line now, not as a badge on the photo */
-.am .card__badge { display: none; }
+/* "Sold" badge on the photo, same on Shop cards (Dawn card__badge) and Gallery pages */
+.am-art__badge { position: absolute; left: 1.3rem; bottom: 1.3rem; z-index: 1; }
 @media (max-width: 749px) {
   .am .am-cap__title, .am .card__heading { font-size: 18px; }
 }

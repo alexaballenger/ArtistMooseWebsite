@@ -25,6 +25,7 @@
     {%- else -%}
       {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
     {%- endif -%}
+    {%- unless product.available -%}<span class="badge am-art__badge">Sold</span>{%- endunless -%}
   </a>
   <div class="am-art__caption">
     <div class="am-art__details">

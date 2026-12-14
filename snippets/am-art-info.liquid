@@ -1,6 +1,6 @@
 {%- comment -%}
   Painting info under the title, shared by the Gallery pages (am-artwork) and Shop cards (card-product),
-  so both read the same: medium · size, then price, or "Sold" when it's not available.
+  so both read the same: medium · size, then price. Sold pieces show a "Sold" badge on the photo instead (am-artwork / card-product).
   Medium and size come from product metafields custom.medium and custom.dimensions.
   No price line when the painting is available but has no price yet ($0).
 {%- endcomment -%}
@@ -11,8 +11,6 @@
 {%- if medium != blank or dims != blank -%}
   <p class="am-cap__meta">{{ medium | escape }}{% if medium != blank and dims != blank %}&nbsp;&nbsp;·&nbsp;&nbsp;{% endif %}{{ dims | escape }}</p>
 {%- endif -%}
-{%- if product.available == false -%}
-  <p class="am-cap__price am-cap__price--sold">Sold</p>
-{%- elsif product.price > 0 -%}
+{%- if product.available and product.price > 0 -%}
   <p class="am-cap__price">{{ product.price | money_without_trailing_zeros }}</p>
 {%- endif -%}
