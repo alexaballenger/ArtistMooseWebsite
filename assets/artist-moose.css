@@ -28,6 +28,8 @@
   /* Page gutters: 20px on phones, 120px on a 1440 desktop */
   --am-gutter: clamp(20px, 8.333vw, 120px);
   --am-max: 1440px;
+  /* "Paragraph" body text size, site-wide: matches the Shop's Availability / Price filters (Dawn 1.4rem) */
+  --am-text: 14px;
   --am-section-y: clamp(56px, 8.333vw, 120px);
 
   /* Re-point Dawn's font variables so cart/product/search pages match */
@@ -40,6 +42,7 @@ body.am {
   background: var(--am-bg);
   color: var(--am-ink);
   font-family: var(--am-font-sans);
+  font-size: var(--am-text);
   font-optical-sizing: auto;
   letter-spacing: 0;
 }
@@ -85,7 +88,7 @@ body.am {
   color: var(--am-ink);
 }
 .am-body {
-  font-size: 17px;
+  font-size: var(--am-text);
   line-height: 1.6;
   color: var(--am-muted);
   margin: 0;
@@ -291,7 +294,7 @@ a.am-eyebrow:hover { text-decoration: underline; text-underline-offset: 4px; }
   padding: 6px 10px; border-radius: 999px; background: var(--am-surface);
   font-size: 12px; font-weight: 500; line-height: 1.2; letter-spacing: 0.14em; text-transform: uppercase; color: var(--am-ink);
 }
-.am-pcard__title { margin: 0; font-size: 17px; line-height: 1.6; color: var(--am-ink); }
+.am-pcard__title { margin: 0; font-size: var(--am-text); line-height: 1.6; color: var(--am-ink); }
 @media (max-width: 989px) { .am-pgrid { grid-template-columns: repeat(2, 1fr); gap: 32px 12px; } }
 @media (max-width: 749px) { .am-pcard__badge { font-size: 11px; letter-spacing: 0.1em; } }
 
@@ -411,9 +414,6 @@ a.am-eyebrow:hover { text-decoration: underline; text-underline-offset: 4px; }
 .am-art__media { display: block; width: 100%; }
 .am-art__caption { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
 .am-art__details { display: flex; flex-direction: column; gap: 4px; min-width: 0; color: var(--am-accent); }
-.am-art__title a { color: var(--am-accent); text-decoration: none; }
-.am-art__medium { color: var(--am-accent); }
-.am-art__cta { white-space: nowrap; }
 .am-commission {
   display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 20px;
   min-height: 513px; padding: 56px; background: #f1ece3;
@@ -501,7 +501,7 @@ a.am-eyebrow:hover { text-decoration: underline; text-underline-offset: 4px; }
 .am-article__hero { padding: 16px 0 48px; }
 .am-article__hero figcaption { margin-top: 12px; }
 .am-article__body { padding: 16px 0 64px; display: flex; flex-direction: column; gap: 24px; }
-.am-rte { font-size: 17px; line-height: 1.6; color: var(--am-ink); }
+.am-rte { font-size: var(--am-text); line-height: 1.6; color: var(--am-ink); }
 .am-rte > * { margin: 0; }
 .am-rte h2 { font-family: var(--am-font-serif); font-weight: 400; font-size: clamp(32px, 3.333vw, 48px); line-height: 1.1; letter-spacing: -0.005em; }
 .am-rte h3 { font-family: var(--am-font-serif); font-weight: 500; font-size: 28px; line-height: 1.2; }
@@ -538,7 +538,7 @@ a.am-eyebrow:hover { text-decoration: underline; text-underline-offset: 4px; }
 .am-trade__media { flex: 0 0 50%; min-height: 640px; }
 .am-trade__copy { flex: 1 1 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 24px; padding: 80px var(--am-gutter) 80px 96px; }
 .am-trade__copy .am-body, .am-trade__copy .am-h2 { max-width: 500px; }
-.am-dash-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 24px; font-size: 17px; line-height: 1.6; color: var(--am-ink); }
+.am-dash-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 24px; font-size: var(--am-text); line-height: 1.6; color: var(--am-ink); }
 .am-dash-list li::before { content: '—'; margin-right: 12px; }
 @media (max-width: 989px) {
   .am-offers { grid-template-columns: 1fr; gap: 16px; }
@@ -552,7 +552,6 @@ a.am-eyebrow:hover { text-decoration: underline; text-underline-offset: 4px; }
 /* ---------- Dawn pages (shop, product, cart, search) ---------- */
 .am .button, .am .shopify-payment-button__button--unbranded { font-family: var(--am-font-sans); font-weight: 500; letter-spacing: .02em; }
 .am .product__title h1, .am .product__title h2, .am .collection-hero__title, .am .main-page-title, .am .title--primary { font-family: var(--am-font-serif); font-weight: 400; letter-spacing: -0.005em; }
-.am .card__heading { font-family: var(--am-font-sans); font-size: 17px; font-weight: 400; }
 .am .price { font-family: var(--am-font-sans); color: var(--am-muted); letter-spacing: 0; }
 .am .badge { border-radius: 999px; background: var(--am-surface); color: var(--am-ink); text-transform: uppercase; letter-spacing: .14em; font-size: 11px; border: 0; }
 .am .field__input, .am .select__select, .am .customer .field input { border-radius: 8px; }
@@ -583,7 +582,7 @@ a.am-eyebrow:hover { text-decoration: underline; text-underline-offset: 4px; }
 .am-hub__tile--1 { flex: 248 1 0; } .am-hub__tile--2 { flex: 431 1 0; }
 .am-hub__tile--3 { flex: 429 1 0; } .am-hub__tile--4 { flex: 250 1 0; }
 .am-hub__copy { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
-.am-hub__text { font-size: 17px; line-height: 1.6; color: var(--am-ink); margin: 0; max-width: 34em; }
+.am-hub__text { font-size: var(--am-text); line-height: 1.6; color: var(--am-ink); margin: 0; max-width: 34em; }
 .am-hub__actions { padding-top: 12px; }
 .am-hub__divider { margin: 0; }
 @media (max-width: 989px) {
@@ -616,12 +615,17 @@ a.am-eyebrow:hover { text-decoration: underline; text-underline-offset: 4px; }
 /* Title then price right under it (Free People style); long titles wrap to at most two lines */
 #product-grid .card__information { padding: 14px 0 28px; }
 #product-grid .card__heading {
-  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.4;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.25;
 }
 #product-grid .card-information > .caption-large:empty { display: none; }
 #product-grid .card-information { margin-top: 6px; }
 #product-grid .card-information > * + * { margin-top: 0 !important; }
 #product-grid .grid__item, #product-grid .card-wrapper { height: 100%; }
+/* "Filter:", "Sort by:" and the product count in the body font, same size and color as the filters */
+.am .facet-filters__label, .am .product-count__text, .am .facets__heading {
+  font-family: var(--am-font-sans); font-weight: 400; font-size: var(--am-text); letter-spacing: inherit;
+  color: rgba(var(--color-foreground), 0.75);
+}
 
 /* ---------- Connect: contact form + photo (Figma "Connect") ---------- */
 .am-contact {
@@ -629,7 +633,7 @@ a.am-eyebrow:hover { text-decoration: underline; text-underline-offset: 4px; }
   max-width: calc(var(--am-max) - 240px); margin: 0 auto; padding: 64px var(--am-gutter); box-sizing: content-box;
 }
 .am-contact__form-col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
-.am-contact__copy { font-size: 17px; line-height: 1.6; color: var(--am-ink); margin: 0 0 4px; }
+.am-contact__copy { font-size: var(--am-text); line-height: 1.6; color: var(--am-ink); margin: 0 0 4px; }
 .am-contact .am-input, .am-contact .am-textarea { box-sizing: border-box; }
 .am-contact__form { display: flex; flex-direction: column; gap: 16px; }
 .am-contact__row { display: flex; gap: 16px; }
@@ -683,4 +687,25 @@ a.am-eyebrow:hover { text-decoration: underline; text-underline-offset: 4px; }
     .am-artgrid--natural .am-art { padding-bottom: 40px; }
     .am-artgrid--natural .am-commission { margin-bottom: 40px; }
   }
+}
+
+/* ---------- Painting info: identical on Gallery pages and Shop cards ---------- */
+/* Title (serif, green) / medium · size (green) / price or "Sold". Markup: am-artwork + card-product, info from snippets/am-art-info */
+.am .am-cap__title, .am .card__heading {
+  font-family: var(--am-font-serif); font-weight: 500; font-size: 18px; line-height: 1.25;
+  letter-spacing: 0; color: var(--am-accent); margin: 0;
+}
+.am .am-cap__title a, .am .card__heading a { color: inherit; text-decoration: none; }
+.am .am-cap__title a:hover, .am .am-cap__title a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+.am .am-cap__meta, .am .am-cap__price {
+  margin: 0; font-family: var(--am-font-sans); font-size: var(--am-text); line-height: 1.5; letter-spacing: 0;
+}
+.am .am-cap__meta { color: var(--am-accent); }
+.am .am-cap__price { color: var(--am-accent); }
+.am-art__details { gap: 4px; }
+#product-grid .card-information { display: flex; flex-direction: column; gap: 4px; margin-top: 4px; }
+/* "Sold" badge on the photo, same on Shop cards (Dawn card__badge) and Gallery pages */
+.am-art__badge { position: absolute; left: 1.3rem; bottom: 1.3rem; z-index: 1; }
+@media (max-width: 749px) {
+  .am .am-cap__title, .am .card__heading { font-size: 16px; }
 }
