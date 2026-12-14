@@ -413,7 +413,7 @@ a.am-eyebrow:hover { text-decoration: underline; text-underline-offset: 4px; }
 .am-art__details { display: flex; flex-direction: column; gap: 4px; min-width: 0; color: var(--am-accent); }
 .am-art__title a { color: var(--am-accent); text-decoration: none; }
 .am-art__medium { color: var(--am-accent); }
-.am-art__cta { white-space: nowrap; }
+.am-art__title a:hover, .am-art__title a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
 .am-commission {
   display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 20px;
   min-height: 513px; padding: 56px; background: #f1ece3;
