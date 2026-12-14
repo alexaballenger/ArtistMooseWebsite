@@ -1,75 +1,168 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "intro": {
       "type": "am-gallery-intro",
       "settings": {
+        "heading": "",
+        "tagline": "",
         "show_breadcrumb": true,
         "breadcrumb_label": "Gallery",
-        "heading": "",
-        "tagline": ""
+        "breadcrumb_link": "",
+        "menu": ""
       }
     },
     "statement": {
       "type": "am-collection-statement",
       "settings": {
-        "title_as_h1": true
+        "title_as_h1": true,
+        "eyebrow": "",
+        "title": "",
+        "details": "",
+        "lead": "",
+        "text": ""
       }
     },
     "grid": {
       "type": "am-image-grid",
-      "settings": {},
       "blocks": {
-        "img1": { "type": "image", "settings": {} },
-        "img2": { "type": "image", "settings": {} },
-        "img3": { "type": "image", "settings": {} }
-      },
-      "block_order": ["img1", "img2", "img3"]
-    },
-    "closing": {
-      "type": "am-statement-center",
-      "settings": {
-        "eyebrow": "Keep creating",
-        "heading": "Every artist’s archive starts with one painting",
-        "text": "<p>See where this journey has led in the newest collection, commission a piece of your own, or start building your own creative record with airplein.</p>",
-        "background": "alt"
-      },
-      "blocks": {
-        "b1": {
-          "type": "button",
+        "img3": {
+          "type": "image",
           "settings": {
-            "label": "See Wildflower Dreams",
-            "link": "shopify://collections/wildflower-dreams",
-            "style": "primary"
+            "image": "shopify://shop_images/Archive_piece_7_DSC_1767.png",
+            "caption": ""
           }
         },
-        "b2": {
-          "type": "button",
+        "image_MkrPCB": {
+          "type": "image",
           "settings": {
-            "label": "Start a Commission",
-            "link": "shopify://pages/connect",
-            "style": "secondary"
+            "image": "shopify://shop_images/Archive_piece_2_AGB_6440.png",
+            "caption": ""
           }
         },
-        "b3": {
-          "type": "button",
+        "image_7RJ6WX": {
+          "type": "image",
           "settings": {
-            "label": "Get airplein",
-            "link": "https://airplein.com",
-            "style": "secondary"
+            "image": "shopify://shop_images/Archive_piece_16_Reflections_copy_c199088c-6a61-4869-b89d-1b9128ed78ec.png",
+            "caption": ""
+          }
+        },
+        "image_ak8t4w": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Archive_piece_8_Abay_ee3feba1-4f6a-4e55-8630-9fdd6c579584.png",
+            "caption": ""
+          }
+        },
+        "image_HyxmpM": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Archive_piece_15_Flatirons.png",
+            "caption": ""
+          }
+        },
+        "image_UBVGfM": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Archive_piece_10_Oasis.png",
+            "caption": ""
+          }
+        },
+        "image_TYP3Jc": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Archive_piece_9_GeorgiaPass.png",
+            "caption": ""
+          }
+        },
+        "image_NPbjdp": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Archive_piece_12_DSC_0945.png",
+            "caption": ""
+          }
+        },
+        "img1": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/AGB_8222.jpg",
+            "caption": ""
+          }
+        },
+        "image_md6a3J": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Archive_piece_11_flattyjammer.png",
+            "caption": ""
+          }
+        },
+        "image_ErrGRQ": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Archive_piece_14_DSC_1783.png",
+            "caption": ""
+          }
+        },
+        "image_w4GaYr": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Archive_piece_13_CascadeFalls.png",
+            "caption": ""
+          }
+        },
+        "image_8GYxKg": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/AGB_8230.jpg",
+            "caption": ""
+          }
+        },
+        "image_xRrpN8": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Archive_piece_6_SmokeSunset.png",
+            "caption": ""
+          }
+        },
+        "img2": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/AGB_8226.jpg",
+            "caption": ""
           }
         }
       },
       "block_order": [
-        "b1",
-        "b2",
-        "b3"
-      ]
+        "img3",
+        "image_MkrPCB",
+        "image_7RJ6WX",
+        "image_ak8t4w",
+        "image_HyxmpM",
+        "image_UBVGfM",
+        "image_TYP3Jc",
+        "image_NPbjdp",
+        "img1",
+        "image_md6a3J",
+        "image_ErrGRQ",
+        "image_w4GaYr",
+        "image_8GYxKg",
+        "image_xRrpN8",
+        "img2"
+      ],
+      "settings": {}
     }
   },
   "order": [
     "intro",
     "statement",
-    "grid",
-    "closing"
+    "grid"
   ]
 }
