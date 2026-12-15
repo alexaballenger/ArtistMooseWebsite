@@ -106,6 +106,13 @@
                       </h2>
                     </a>
                   </div>
+                  {%- liquid
+                    assign am_medium = product.metafields.custom.medium.value
+                    assign am_dims = product.metafields.custom.dimensions.value
+                  -%}
+                  {%- if am_medium != blank or am_dims != blank -%}
+                    <p class="am-product-meta">{{ am_medium | escape }}{% if am_medium != blank and am_dims != blank %}&nbsp;&nbsp;·&nbsp;&nbsp;{% endif %}{{ am_dims | escape }}</p>
+                  {%- endif -%}
                 {%- when 'price' -%}
                   <div id="price-{{ section.id }}" role="status" {{ block.shopify_attributes }}>
                     {%- render 'price',
