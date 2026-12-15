@@ -147,13 +147,22 @@
   <nav class="am-tabbar" aria-label="Quick links">
     {%- liquid
       comment
-        The tab whose link best matches the current page gets the dark pill.
+        Only the tab for the page you're on gets the dark pill. The Home tab (link "/") matches the
+        homepage exactly; other tabs match when the page path starts with their link (longest wins).
       endcomment
       assign best_id = ''
       assign best_len = 0
       for block in section.blocks
         assign l = block.settings.link
-        if l != blank and l != '/' and request.path contains l
+        if l == blank
+          continue
+        endif
+        if l == routes.root_url or l == '/'
+          if request.path == routes.root_url
+            assign best_id = block.id
+            assign best_len = 9999
+          endif
+        elsif request.path contains l
           assign len = l | size
           if len > best_len
             assign best_len = len
@@ -168,12 +177,8 @@
         if block.id == best_id
           assign is_current = true
         endif
-        assign highlight = is_current
-        if best_id == '' and block.settings.highlight
-          assign highlight = true
-        endif
       -%}
-      <a href="{{ block.settings.link | default: '#' }}" class="am-tabbar__tab{% if highlight %} is-highlight{% endif %}" {{ block.shopify_attributes }}{% if is_current %} aria-current="page"{% endif %}>
+      <a href="{{ block.settings.link | default: '#' }}" class="am-tabbar__tab{% if is_current %} is-highlight{% endif %}" {{ block.shopify_attributes }}{% if is_current %} aria-current="page"{% endif %}>
         {% render 'am-icon', name: block.settings.icon %}
         <span>{{ block.settings.label | escape }}</span>
       </a>
@@ -282,13 +287,13 @@
         {
           "type": "select", "id": "icon", "label": "Icon", "default": "bag",
           "options": [
+            { "value": "home", "label": "Home" },
             { "value": "bag", "label": "Bag" },
             { "value": "grid", "label": "Grid" },
             { "value": "phone", "label": "Phone" },
             { "value": "mail", "label": "Mail" }
           ]
-        },
-        { "type": "checkbox", "id": "highlight", "label": "Highlight when no tab matches the current page", "default": false }
+        }
       ]
     }
   ]

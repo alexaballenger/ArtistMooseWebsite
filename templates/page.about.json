@@ -104,8 +104,8 @@
         "button_link_1": "",
         "button_label_2": "",
         "button_link_2": "",
-        "link_label": "Explore the collections",
-        "link": "shopify://collections",
+        "link_label": "Explore the gallery",
+        "link": "shopify://pages/gallery",
         "link_style": "arrow"
       }
     },

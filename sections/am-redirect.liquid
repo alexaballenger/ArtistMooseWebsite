@@ -1,0 +1,19 @@
+{%- comment -%}
+  Sends visitors straight to another page. Used on /collections (Shopify's built-in
+  "all collections" list) so it goes to the Gallery page instead.
+{%- endcomment -%}
+{%- assign target = section.settings.link | default: '/pages/gallery' -%}
+<script>window.location.replace({{ target | json }});</script>
+<div class="page-width" style="padding: 64px 0; text-align: center;">
+  <a href="{{ target }}" class="am-btn am-btn--primary">{{ section.settings.label | escape }}</a>
+</div>
+
+{% schema %}
+{
+  "name": "Redirect",
+  "settings": [
+    { "type": "url", "id": "link", "label": "Send visitors to" },
+    { "type": "text", "id": "label", "label": "Fallback button label", "default": "Go to the Gallery" }
+  ]
+}
+{% endschema %}
