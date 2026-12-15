@@ -132,13 +132,24 @@
                       endif
                     endfor
                   -%}
-                  {%- if product.available -%}
-                    {%- liquid
-                      assign am_ship = block.settings.delivery_shipping | default: 'Ships insured from my studio in Arvada, Colorado.'
-                      assign am_pickup = block.settings.delivery_pickup
-                      assign am_dropoff = block.settings.delivery_dropoff
-                    -%}
-                    <div class="am-delivery">
+                  {%- liquid
+                    assign am_tags = product.tags | join: '|' | downcase | split: '|'
+                    if product.price >= 30000
+                      assign am_ship = block.settings.shipping_free | default: 'Free insured shipping in the US.'
+                    elsif am_tags contains 'ship-small'
+                      assign am_ship = block.settings.shipping_small | default: '$12 insured shipping in the US, or $25 express. Free shipping on orders over $300.'
+                    elsif am_tags contains 'ship-medium'
+                      assign am_ship = block.settings.shipping_medium | default: '$25 insured shipping in the US. Free shipping on orders over $300.'
+                    else
+                      assign am_ship = block.settings.shipping_other | default: '$8 shipping in the US. Free shipping on orders over $300.'
+                    endif
+                    assign am_pickup = block.settings.delivery_pickup
+                    assign am_dropoff = block.settings.delivery_dropoff
+                    assign am_returns = block.settings.delivery_returns | default: 'All sales are final unless your painting arrives damaged in transit.'
+                    assign am_frame = block.settings.delivery_frame | default: 'Frame not included. Photos are staged to show the painting on display.'
+                  -%}
+                  <div class="am-delivery">
+                    {%- if product.available -%}
                       <p class="am-delivery__row">
                         <span class="am-delivery__label">Shipping</span>
                         <span class="am-delivery__text">
@@ -158,8 +169,20 @@
                           <span class="am-delivery__text">{{ am_dropoff | escape }}</span>
                         </p>
                       {%- endif -%}
-                    </div>
-                  {%- endif -%}
+                      {%- if am_returns != blank -%}
+                        <p class="am-delivery__row">
+                          <span class="am-delivery__label">Returns</span>
+                          <span class="am-delivery__text">{{ am_returns | escape }}</span>
+                        </p>
+                      {%- endif -%}
+                    {%- endif -%}
+                    {%- if am_frame != blank -%}
+                      <p class="am-delivery__row">
+                        <span class="am-delivery__label">Framing</span>
+                        <span class="am-delivery__text">{{ am_frame | escape }}</span>
+                      </p>
+                    {%- endif -%}
+                  </div>
                   {%- if cart.taxes_included or cart.duties_included or shop.shipping_policy.body != blank -%}
                     <div class="product__tax caption rte">
                       {%- if cart.duties_included and cart.taxes_included -%}
@@ -860,9 +883,27 @@
         },
         {
           "type": "text",
-          "id": "delivery_shipping",
-          "label": "Shipping",
-          "default": "Ships insured from my studio in Arvada, Colorado."
+          "id": "shipping_small",
+          "label": "Shipping: small paintings (tag ship-small)",
+          "default": "$12 insured shipping in the US, or $25 express. Free shipping on orders over $300."
+        },
+        {
+          "type": "text",
+          "id": "shipping_medium",
+          "label": "Shipping: medium paintings (tag ship-medium)",
+          "default": "$25 insured shipping in the US. Free shipping on orders over $300."
+        },
+        {
+          "type": "text",
+          "id": "shipping_other",
+          "label": "Shipping: everything else",
+          "default": "$8 shipping in the US. Free shipping on orders over $300."
+        },
+        {
+          "type": "text",
+          "id": "shipping_free",
+          "label": "Shipping: pieces $300 and up",
+          "default": "Free insured shipping in the US."
         },
         {
           "type": "text",
@@ -876,6 +917,20 @@
           "label": "Local drop off",
           "default": "Free within 35 miles of Arvada. I’ll email you to confirm a time and place.",
           "info": "Leave blank to hide."
+        },
+        {
+          "type": "text",
+          "id": "delivery_returns",
+          "label": "Returns",
+          "default": "All sales are final unless your painting arrives damaged in transit.",
+          "info": "Leave blank to hide."
+        },
+        {
+          "type": "text",
+          "id": "delivery_frame",
+          "label": "Framing",
+          "default": "Frame not included. Photos are staged to show the painting on display.",
+          "info": "Shown on every painting, including sold ones. Leave blank to hide."
         }
       ]
     },
