@@ -14,31 +14,20 @@
     "am_header": {
       "type": "am-header",
       "blocks": {
+        "tab_home": {
+          "type": "tab",
+          "settings": {
+            "label": "Home",
+            "link": "/",
+            "icon": "home"
+          }
+        },
         "tab_shop": {
           "type": "tab",
           "settings": {
             "label": "Shop",
             "link": "shopify://collections/all",
-            "icon": "bag",
-            "highlight": true
-          }
-        },
-        "tab_collections": {
-          "type": "tab",
-          "settings": {
-            "label": "Collections",
-            "link": "shopify://collections",
-            "icon": "grid",
-            "highlight": false
-          }
-        },
-        "tab_airplein": {
-          "type": "tab",
-          "settings": {
-            "label": "airplein",
-            "link": "https://airplein.com",
-            "icon": "phone",
-            "highlight": false
+            "icon": "bag"
           }
         },
         "tab_connect": {
@@ -46,16 +35,23 @@
           "settings": {
             "label": "Connect",
             "link": "shopify://pages/connect",
-            "icon": "mail",
-            "highlight": false
+            "icon": "mail"
+          }
+        },
+        "tab_airplein": {
+          "type": "tab",
+          "settings": {
+            "label": "Airplein",
+            "link": "https://airplein.com",
+            "icon": "phone"
           }
         }
       },
       "block_order": [
+        "tab_home",
         "tab_shop",
-        "tab_collections",
-        "tab_airplein",
-        "tab_connect"
+        "tab_connect",
+        "tab_airplein"
       ],
       "settings": {
         "logo": "shopify://shop_images/logo.svg",
