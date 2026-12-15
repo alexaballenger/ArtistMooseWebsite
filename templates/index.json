@@ -71,8 +71,8 @@
       "settings": {
         "eyebrow": "Gallery Archive",
         "heading": "Explore by collection",
-        "link_label": "View all collections",
-        "link": "shopify://collections",
+        "link_label": "View the gallery",
+        "link": "shopify://pages/gallery",
         "card_link_label": "Explore collection"
       }
     },
