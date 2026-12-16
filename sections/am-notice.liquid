@@ -5,6 +5,9 @@
 {%- endcomment -%}
 {%- liquid
   assign show = section.settings.enabled
+  if section.settings.homepage_only and template.name != 'index'
+    assign show = false
+  endif
   assign end_day = section.settings.end_date | strip | remove: '-' | plus: 0
   if end_day > 0
     assign today = 'now' | date: '%Y%m%d' | plus: 0
@@ -80,6 +83,7 @@
   "name": "Notice banner",
   "settings": [
     { "type": "checkbox", "id": "enabled", "label": "Show banner", "default": true },
+    { "type": "checkbox", "id": "homepage_only", "label": "Homepage only", "default": true },
     { "type": "text", "id": "label", "label": "Label (optional)", "default": "Happy Holidays" },
     { "type": "inline_richtext", "id": "text", "label": "Message" },
     {
