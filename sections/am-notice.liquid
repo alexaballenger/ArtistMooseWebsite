@@ -1,0 +1,105 @@
+{%- comment -%}
+  Slim notice band (e.g. holiday shipping note). Hides itself automatically after the
+  "Last day to show" date (Mountain time), both on the server and in the browser so a
+  cached page doesn't keep showing it.
+{%- endcomment -%}
+{%- liquid
+  assign show = section.settings.enabled
+  assign end_day = section.settings.end_date | strip | remove: '-' | plus: 0
+  if end_day > 0
+    assign today = 'now' | date: '%Y%m%d' | plus: 0
+    if today > end_day
+      assign show = false
+    endif
+  endif
+-%}
+{%- if show and section.settings.text != blank -%}
+  <div
+    class="am-notice am-notice--{{ section.settings.color }}"
+    role="status"
+    {% if end_day > 0 %}data-end="{{ end_day }}"{% endif %}
+    id="AmNotice-{{ section.id }}"
+  >
+    <p class="am-notice__text">
+      {%- if section.settings.label != blank -%}
+        <span class="am-notice__label">{{ section.settings.label | escape }}</span>
+      {%- endif -%}
+      {{ section.settings.text }}
+    </p>
+  </div>
+  {%- if end_day > 0 -%}
+    <script>
+      (function () {
+        var el = document.getElementById({{ 'AmNotice-' | append: section.id | json }});
+        if (!el) return;
+        try {
+          var p = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Denver', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
+          var get = function (t) { return p.filter(function (x) { return x.type === t; })[0].value; };
+          var today = parseInt(get('year') + get('month') + get('day'), 10);
+          if (today > parseInt(el.getAttribute('data-end'), 10)) el.remove();
+        } catch (e) {}
+      })();
+    </script>
+  {%- endif -%}
+{%- endif -%}
+
+{% stylesheet %}
+  .am-notice {
+    padding: 14px var(--am-gutter, 20px);
+    text-align: center;
+    border-bottom: 1px solid var(--am-line, #e4ddd1);
+  }
+  .am-notice--sage { background: var(--am-sage-soft, #e4eadc); }
+  .am-notice--blush { background: var(--am-blush-soft, #f7e7dc); }
+  .am-notice--cream { background: var(--am-bg, #faf7f2); }
+  .am-notice__text {
+    margin: 0 auto;
+    max-width: 760px;
+    font-family: var(--am-font-sans, sans-serif);
+    font-size: var(--am-text, 14px);
+    line-height: 1.55;
+    color: var(--am-ink, #2b2a28);
+    letter-spacing: 0.01em;
+  }
+  .am-notice__label {
+    font-family: var(--am-font-serif, serif);
+    font-style: italic;
+    font-size: 1.2em;
+    color: var(--am-accent, #3e5a47);
+    margin-right: 0.5em;
+  }
+  .am-notice__text a { color: var(--am-accent, #3e5a47); text-decoration: underline; text-underline-offset: 2px; }
+  @media (max-width: 749px) {
+    .am-notice { padding: 12px 20px; }
+    .am-notice__text { font-size: 13px; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Notice banner",
+  "settings": [
+    { "type": "checkbox", "id": "enabled", "label": "Show banner", "default": true },
+    { "type": "text", "id": "label", "label": "Label (optional)", "default": "Happy Holidays" },
+    { "type": "inline_richtext", "id": "text", "label": "Message" },
+    {
+      "type": "text",
+      "id": "end_date",
+      "label": "Last day to show",
+      "info": "YYYY-MM-DD, Mountain time. The banner hides itself the next day. Leave blank to keep it up."
+    },
+    {
+      "type": "select",
+      "id": "color",
+      "label": "Background",
+      "options": [
+        { "value": "sage", "label": "Sage" },
+        { "value": "blush", "label": "Blush" },
+        { "value": "cream", "label": "Cream" }
+      ],
+      "default": "sage"
+    }
+  ],
+  "presets": [{ "name": "Notice banner" }]
+}
+{% endschema %}
