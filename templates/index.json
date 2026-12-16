@@ -9,6 +9,16 @@
  */
 {
   "sections": {
+    "holiday_notice": {
+      "type": "am-notice",
+      "settings": {
+        "enabled": true,
+        "label": "",
+        "text": "The Artist Moose shop will be closed Dec 22–25. You can still order, but anything placed during that time will ship or be delivered starting Dec 26th. Happy Holidays!",
+        "end_date": "2026-12-25",
+        "color": "sage"
+      }
+    },
     "hero": {
       "type": "am-hero",
       "settings": {
@@ -152,6 +162,7 @@
     }
   },
   "order": [
+    "holiday_notice",
     "hero",
     "about",
     "collections",
