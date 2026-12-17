@@ -17,7 +17,7 @@
         "eyebrow": "Commissions · Galleries · Brand partnerships",
         "heading": "Work with me",
         "text": "<p>Whether you are a gallery looking for fresh talent, a brand seeking a creative partnership, or a collector interested in commissioning a piece, I’d love to hear from you!</p>",
-        "email": "hello@artistmoose.com",
+        "email": "",
         "instagram_handle": "@artistmoose",
         "message_placeholder": "Tell me about your project or inquiry",
         "button_label": "Send Inquiry",
@@ -41,7 +41,8 @@
       "settings": {
         "logo": "shopify://shop_images/logo.svg",
         "linkedin_link": "",
-        "email": "hello@artistmoose.com",
+        "email": "",
+        "contact_page": "connect",
         "copyright": "Alexa Musso · Artist Moose. All artwork © the artist.",
         "show_policies": true
       }
