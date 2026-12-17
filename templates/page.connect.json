@@ -25,8 +25,8 @@
         "message_placeholder": "Tell me about your project or inquiry",
         "button_label": "Send",
         "success_message": "Thank you! I’ll get back to you soon.",
-        "direct_label": "Prefer email or Instagram? Reach me directly:",
-        "email": "hello@artistmoose.com",
+        "direct_label": "You can also find me on Instagram:",
+        "email": "",
         "instagram_handle": "@artistmoose",
         "image": "shopify://shop_images/Screenshot_2026-12-04_at_5.29.13_PM.png"
       }

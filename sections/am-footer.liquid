@@ -19,6 +19,8 @@
     {%- endif -%}
     {%- if section.settings.email != blank -%}
       <a class="am-pill" href="mailto:{{ section.settings.email }}">{% render 'am-icon', name: 'email' %}Email</a>
+    {%- elsif section.settings.contact_page != blank -%}
+      <a class="am-pill" href="{{ section.settings.contact_page.url }}">{% render 'am-icon', name: 'email' %}Contact</a>
     {%- endif -%}
   </div>
   <p class="am-small am-footer__copy">© {{ 'now' | date: '%Y' }} {{ section.settings.copyright | escape }}</p>
@@ -37,7 +39,8 @@
   "settings": [
     { "type": "image_picker", "id": "logo", "label": "Moose-moth logo" },
     { "type": "url", "id": "linkedin_link", "label": "LinkedIn link" },
-    { "type": "text", "id": "email", "label": "Email", "default": "hello@artistmoose.com" },
+    { "type": "text", "id": "email", "label": "Email", "info": "Leave blank to keep your address off the site (bots copy it and send spam). The Contact page link shows instead." },
+    { "type": "page", "id": "contact_page", "label": "Contact page", "info": "Shown as a Contact pill when Email is blank." },
     { "type": "text", "id": "copyright", "label": "Copyright line", "default": "Alexa Musso · Artist Moose. All artwork © the artist." },
     { "type": "checkbox", "id": "show_policies", "label": "Show store policy links", "default": true, "info": "Shipping, refund and privacy policies from Settings > Policies." }
   ]
