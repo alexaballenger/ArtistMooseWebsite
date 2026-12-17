@@ -1,0 +1,25 @@
+{%- comment -%}
+  Keeps Shopify's default robots.txt rules, then asks AI training crawlers
+  to stay out so Alexa's artwork isn't used to train AI models.
+  Regular search engines (Googlebot, Bingbot, etc.) are NOT affected.
+  AI search/answer bots (OAI-SearchBot, ChatGPT-User, Claude-SearchBot,
+  PerplexityBot) are also left alone so the site can still be found.
+  robots.txt is voluntary: reputable companies honor it, bad actors may not.
+{%- endcomment -%}
+{%- for group in robots.default_groups -%}
+  {{- group.user_agent }}
+
+  {%- for rule in group.rules -%}
+    {{ rule }}
+  {%- endfor -%}
+
+  {%- if group.sitemap != blank %}
+    {{ group.sitemap }}
+  {%- endif %}
+{% endfor %}
+{%- assign ai_training_bots = 'GPTBot,ClaudeBot,anthropic-ai,Google-Extended,Applebot-Extended,CCBot,Bytespider,meta-externalagent,meta-externalfetcher,FacebookBot,Amazonbot,cohere-ai,cohere-training-data-crawler,Diffbot,AI2Bot,Ai2Bot-Dolma,img2dataset,ImagesiftBot,omgili,omgilibot,Timpibot,Webzio-Extended,PanguBot,Kangaroo Bot,ICC-Crawler,VelenPublicWebCrawler,DeepSeekBot' | split: ',' %}
+# Artist Moose: no AI training on this site's artwork, please.
+{% for bot in ai_training_bots %}
+User-agent: {{ bot }}
+Disallow: /
+{% endfor %}
